@@ -1454,14 +1454,14 @@ body.coach-list-enter .list-pane {
     <dialog id="recentReceipts" aria-labelledby="receiptTitle">
       <div class="receipt-top">
         <form method="dialog"><button type="submit" autofocus>Close</button></form>
-        <h2 id="receiptTitle">Recent receipts</h2>
-        <p>Resolved Open Items across your active and completed returns. Counts show what is open now. Check the stage separately.</p>
+        <h2 id="receiptTitle">Drop-off history</h2>
+        <p>What clients have dropped off lately, newest first.</p>
         <div class="receipt-controls">
-          <label>Find a receipt<input type="search" id="receiptQuery" autocomplete="off" placeholder="Client, year, form or staff"></label>
-          <label>Show receipts for<select id="receiptView">
-            <option value="all">All returns you can see</option>
-            <option value="clear">Waiting · no open requests</option>
-            <option value="partial">Waiting · requests remain</option>
+          <label>Find a client<input type="search" id="receiptQuery" autocomplete="off" placeholder="Client, year, form or staff"></label>
+          <label>Show<select id="receiptView">
+            <option value="all">Every return</option>
+            <option value="clear">Waiting on client, everything now in</option>
+            <option value="partial">Waiting on client, still missing something</option>
           </select></label>
         </div>
         <div class="receipt-count"><span id="receiptTally" role="status"></span><button type="button" id="receiptMore" hidden>Show 50 more</button></div>
@@ -1475,11 +1475,10 @@ body.coach-list-enter .list-pane {
         <span id="workbookVisibleCount"></span>
         <span class="workbook-legend" id="workbookLegend">✓ done · NEXT/HOLD open work</span>
         <span class="workbook-scroll-hint" id="workbookScrollHint">52 returns</span>
-        <div id="returnTools" hidden role="group" aria-label="Selected return and receipts">
+        <div id="returnTools" hidden role="group" aria-label="Selected return">
           <div id="selectionName"></div><div id="selectionFlag" hidden></div>
           <button type="button" id="jumpItems" disabled>Open Items</button>
           <button type="button" id="jumpNotes" disabled>Review Notes</button>
-          <button type="button" id="showReceipts" aria-live="polite" aria-haspopup="dialog">Recent receipts</button>
           <button type="button" id="removeSelectedReturn" hidden>Remove return</button>
         </div>
         <div class="workbook-actions">
@@ -1496,8 +1495,9 @@ body.coach-list-enter .list-pane {
         <label class="workbook-find-label" for="workbookFindReturn">Find</label>
         <input id="workbookFindReturn" type="search" placeholder="Client or file" aria-label="Find return or file location">
         <button type="button" class="secondary-small" id="workbookAddReturn">Add return</button>
-        <button type="button" class="secondary-small" id="workbookArchivedReturns" hidden>Archived returns</button>
+        <button type="button" class="secondary-small" id="workbookArchivedReturns" hidden>Removed returns</button>
         <button type="button" class="secondary-small" id="fileLocationAction">File location</button>
+        <button type="button" class="secondary-small" id="showReceipts" aria-live="polite" aria-haspopup="dialog">Drop-off history</button>
         </div>
       </div>
       <div class="workbook-scroll" id="workbookScroll" tabindex="0">
@@ -1649,10 +1649,10 @@ body.coach-list-enter .list-pane {
 
   <dialog class="dialog" id="archivedReturnsDialog" aria-labelledby="archivedReturnsTitle">
     <div class="dialog-head">
-      <div><h2 id="archivedReturnsTitle">Archived returns</h2><p>Restore a removed return with its history.</p></div>
-      <button type="button" class="dialog-x" data-close-dialog="archivedReturnsDialog" aria-label="Close archived returns">×</button>
+      <div><h2 id="archivedReturnsTitle">Removed returns</h2><p>Bring a removed return back, with its history.</p></div>
+      <button type="button" class="dialog-x" data-close-dialog="archivedReturnsDialog" aria-label="Close removed returns">×</button>
     </div>
-    <label class="field"><span>Find archived return</span><input id="archivedReturnsFind" type="search"></label>
+    <label class="field"><span>Find a removed return</span><input id="archivedReturnsFind" type="search"></label>
     <p id="archivedReturnsError" role="alert"></p>
     <div id="archivedReturnsList"></div>
     <div class="dialog-actions"><button type="button" class="secondary-small" data-close-dialog="archivedReturnsDialog">Close</button></div>
@@ -1678,7 +1678,7 @@ body.coach-list-enter .list-pane {
         <div><h2>Remove return</h2><p id="removeReturnName"></p></div>
         <button type="button" class="dialog-x" data-close-dialog="removeDialog" aria-label="Close">×</button>
       </div>
-      <p>This archives the return and keeps its history. Undo right away, or restore it later from Archived returns in the menu.</p>
+      <p>This takes the return off the list and keeps its history. Undo right away, or bring it back later from Removed returns in the menu.</p>
       <label class="field"><span>Reason</span><input id="removeReason" required maxlength="120" value="Entered by mistake"></label>
       <div class="dialog-actions">
         <button type="button" class="secondary-small" data-close-dialog="removeDialog">Cancel</button>
