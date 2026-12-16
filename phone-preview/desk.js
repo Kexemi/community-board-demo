@@ -101,7 +101,7 @@ ${scrub(s.text)}`)).join("\n\n")}const visible=()=>isManager()?list:list.filter(
 // screen with every column stacked; Back returns to the same place in the list. Uses the Board's own cells and
 // controls, so everything saves exactly as it does on the sheet.
 (() => {
-  const PH = matchMedia('(max-width: 640px), (max-height: 520px) and (max-width: 960px)');
+  const PH = matchMedia('(max-width: 640px), (max-height: 520px) and (max-width: 960px) and (pointer: coarse)');
   const root = document.documentElement;
   let openId = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -117,7 +117,7 @@ ${scrub(s.text)}`)).join("\n\n")}const visible=()=>isManager()?list:list.filter(
     let h = document.getElementById('phHead');
     if (!h) {
       h = document.createElement('div'); h.id = 'phHead'; h.hidden = true;
-      h.innerHTML = '<button type="button" id="phBack" aria-label="Back to the list"><span aria-hidden="true">\u2039</span> Returns</button><div class="ph-head-text"><strong id="phTitle"></strong><span id="phSub"></span></div>';
+      h.innerHTML = '<button type="button" id="phBack" aria-label="Back to Returns"><span aria-hidden="true">\u2039</span> Returns</button><div class="ph-head-text"><strong id="phTitle"></strong><span id="phSub"></span></div><span id="phSaved" role="status" hidden>\u2713 Saved</span>';
       document.body.append(h);
     }
     return h;
@@ -126,7 +126,7 @@ ${scrub(s.text)}`)).join("\n\n")}const visible=()=>isManager()?list:list.filter(
     const on = PH.matches;
     if (root.classList.contains('ph') !== on) root.classList.toggle('ph', on);
     const h = head();
-    if (!on) { openId = null; h.hidden = true; root.classList.remove('ph-lock'); return; }
+    if (!on) { openId = null; if (!h.hidden) h.hidden = true; root.classList.remove('ph-lock'); return; }
     const wt = document.querySelector('#workbookScroll table.work-table');
     if (wt) {
       const cols = [...wt.querySelectorAll('thead th')].map(th => th.textContent.trim().toLowerCase().replace(/#/, 'num').replace(/[^a-z0-9]+/g, '-'));
@@ -163,38 +163,86 @@ ${scrub(s.text)}`)).join("\n\n")}const visible=()=>isManager()?list:list.filter(
       const hd = stage !== prev ? stage : ''; prev = stage;
       if ((tr.dataset.phStage || '') !== hd) { if (hd) tr.dataset.phStage = hd; else delete tr.dataset.phStage; }
       const isOpen = tr.dataset.caseId === openId;
-      if (tr.classList.contains('ph-open') !== isOpen) tr.classList.toggle('ph-open', isOpen);
+      if (tr.classList.contains('ph-open') !== isOpen) { tr.classList.toggle('ph-open', isOpen); if (isOpen && sheetY) { const y = sheetY; holdY = Date.now() + 500; for (const ms of [0, 60, 220]) setTimeout(() => { if (tr.isConnected) tr.scrollTop = y; }, ms); } }
       let foot = tr.querySelector(':scope > td.ph-foot');
       if (isOpen && !foot) { foot = document.createElement('td'); foot.className = 'ph-foot'; foot.innerHTML = '<button type="button" class="ph-remove">Remove this return</button>'; tr.append(foot); }
       if (!isOpen && foot) foot.remove();
       if (isOpen) found = { name, ident, stage };
     }
     if (openId && !found) openId = null;
-    h.hidden = !openId; root.classList.toggle('ph-lock', !!openId);
+    if (h.hidden !== !openId) h.hidden = !openId; root.classList.toggle('ph-lock', !!openId);
+    newTask(); hist();
     if (found) { const t = document.getElementById('phTitle'), u = document.getElementById('phSub'); if (t.textContent !== found.name) t.textContent = found.name; const sub = found.ident; if (u.textContent !== sub) u.textContent = sub; }
   }
-  function open(id) {
-    openId = id; sync();
-    const tr = document.querySelector('#workbookBody tr.ph-open'); if (tr) tr.scrollTop = 0;
-    try { history.pushState({ phReturn: id }, ''); } catch (e) {}
+  // One history entry stands for "something is open on top of the list". The phone's Back closes the top thing only.
+  const layers = () => [
+    [document.querySelector('dialog[open]'), d => { const c = d.querySelector('button[value=cancel], .dialog-close, button[aria-label*="Close" i]'); if (c) c.click(); if (d.open) d.close(); }],
+    [(n => n && !n.hidden && n.getClientRects().length ? n : null)(document.getElementById('officeItemsPanel')), n => [...n.querySelectorAll('button')].find(x => /close/i.test(x.textContent + ' ' + (x.getAttribute('aria-label') || '')))?.click()],
+    [document.querySelector('#officeTrackerFilters[open]'), n => { n.open = false; }],
+    [document.querySelector('#menuBtn[aria-expanded="true"]'), n => n.click()],
+    [document.querySelector('#officeTodoForm.ph-form-open'), () => taskForm(false)],
+  ].filter(x => x[0]);
+  let backing = false, sheetY = 0;
+  let holdY = 0;
+  document.addEventListener('scroll', e => { if (e.target?.classList?.contains('ph-open') && Date.now() > holdY) sheetY = e.target.scrollTop; }, true);
+  function hist() {
+    if (!PH.matches || backing) return;
+    const need = Boolean(openId) || layers().length > 0, mine = Boolean(history.state && history.state.ph);
+    try {
+      if (need && !mine) history.pushState({ ph: 1 }, '');
+      else if (!need && mine) { backing = true; history.back(); setTimeout(() => { backing = false; }, 400); }
+    } catch (e) {}
   }
-  function close(fromHistory) {
+  function open(id) {
+    sheetY = 0; openId = id; sync();
+    const tr = document.querySelector('#workbookBody tr.ph-open'); if (tr) tr.scrollTop = 0;
+    hist(); document.getElementById('phBack')?.focus({ preventScroll: true });
+  }
+  function close() {
     if (!openId) return;
-    const id = openId; openId = null; sync();
-    if (!fromHistory) { try { if (history.state && history.state.phReturn) history.back(); } catch (e) {} }
+    const id = openId; openId = null; sync(); hist();
     document.querySelector('#workbookBody tr[data-case-id="' + CSS.escape(id) + '"] .ph-sum')?.focus({ preventScroll: true });
   }
-  window.addEventListener('popstate', () => close(true));
+  window.addEventListener('popstate', () => {
+    if (backing) { backing = false; return; }
+    const top = layers()[0];
+    if (top) top[1](top[0]); else if (openId) { const id = openId; openId = null; sync(); document.querySelector('#workbookBody tr[data-case-id="' + CSS.escape(id) + '"] .ph-sum')?.focus({ preventScroll: true }); }
+    setTimeout(hist, 80);
+  });
+  function taskForm(on) {
+    const f = document.getElementById('officeTodoForm'), at = document.getElementById('phAddTask'); if (!f || !at) return;
+    f.classList.toggle('ph-form-open', on); at.setAttribute('aria-expanded', String(on)); at.textContent = on ? 'Cancel' : '+ Add task';
+    if (on) { taskIds = new Set([...document.querySelectorAll('#workbookBody tr[data-todo-id]')].map(t => t.dataset.todoId)); f.querySelector('input[type=text], input:not([type])')?.focus(); } else taskIds = null;
+  }
+  let taskIds = null, savedTimer = 0;
+  // A task just added: close the form and bring the new task into view, so the add is seen.
+  function newTask() {
+    if (!taskIds) return;
+    const fresh = [...document.querySelectorAll('#workbookBody tr[data-todo-id]')].find(t => !taskIds.has(t.dataset.todoId));
+    if (!fresh) return;
+    taskForm(false); fresh.classList.add('ph-new'); setTimeout(() => fresh.classList.remove('ph-new'), 3200);
+    setTimeout(() => fresh.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+  }
+  // A change inside the opened return: say Saved once the Board has taken it.
+  document.addEventListener('change', e => {
+    const c = PH.matches && e.target.closest?.('#workbookBody tr.ph-open .source-return-edit'); if (!c) return;
+    const key = c.closest('td')?.dataset.columnKey, id = openId;
+    setTimeout(() => {
+      const now = document.querySelector('#workbookBody tr.ph-open td[data-column-key="' + key + '"] .source-return-edit'), u = document.getElementById('phSaved');
+      if (!u || openId !== id || !now || now.dataset.officeDirty === 'true') return;
+      u.hidden = false; clearTimeout(savedTimer); savedTimer = setTimeout(() => { u.hidden = true; }, 2200);
+    }, 900);
+  }, true);
   document.addEventListener('click', e => {
     if (!PH.matches) return;
-    if (e.target.closest?.('#phBack')) { close(false); return; }
+    if (e.target.closest?.('#phBack')) { close(); return; }
     const at = e.target.closest?.('#phAddTask');
-    if (at) { const f = document.getElementById('officeTodoForm'); const on = !f.classList.contains('ph-form-open'); f.classList.toggle('ph-form-open', on); at.setAttribute('aria-expanded', String(on)); at.textContent = on ? 'Close' : '+ Add task'; if (on) f.querySelector('input[type=text], input:not([type])')?.focus(); return; }
+    if (at) { taskForm(!document.getElementById('officeTodoForm').classList.contains('ph-form-open')); return; }
     if (e.target.closest?.('.ph-remove')) { e.target.closest('tr')?.querySelector('.row-remove')?.click(); return; }
     const s = e.target.closest?.('#workbookBody .ph-sum'); if (!s) return;
     const id = s.closest('tr[data-case-id]')?.dataset.caseId; if (id) open(id);
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId && !document.querySelector('#officeItemsPanel:not([hidden])')) close(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId && !document.querySelector('#officeItemsPanel:not([hidden])')) close(); });
   let queued = false; const later = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; sync(); }); };
   for (const evt of ['community-board:rendered', 'community-board:shared-change', 'community-board:office-change', 'practice:role-change']) window.addEventListener(evt, later);
   PH.addEventListener?.('change', later);
@@ -209,18 +257,18 @@ ${scrub(s.text)}`)).join("\n\n")}const visible=()=>isManager()?list:list.filter(
 /* Phone guide layer. For: on a phone the guide leads. One card docked at the bottom says what is next and
    does it on one tap; Show me opens the real return and marks the field. Turning it off is the person's choice and sticks. */
 (() => {
-  const PH = matchMedia('(max-width: 640px), (max-height: 520px) and (max-width: 960px)');
+  const PH = matchMedia('(max-width: 640px), (max-height: 520px) and (max-width: 960px) and (pointer: coarse)');
   const root = document.documentElement, KEY = 'cb.phone.guide';
   const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const set = v => { try { localStorage.setItem(KEY, v); } catch {} };
   const mode = () => root.dataset.helpMode || 'tips';
-  let booted = false, folded = false, bar = null, ro = null, queued = false;
+  let booted = false, folded = false, bar = null, ro = null, queued = false, wasOn = false;
 
   // Bring the marked thing into the part of the screen the card does not cover.
   function reveal(node) {
     if (!node.isConnected) return;
     const card = document.getElementById('hmCard'), head = document.getElementById('phHead');
-    const floor = (card && !card.hidden ? card.getBoundingClientRect().top : innerHeight - 53) - 10;
+    const tabs = document.getElementById('workbookTabs'); const floor = (card && !card.hidden && card.getClientRects().length ? card.getBoundingClientRect().top : (tabs ? tabs.getBoundingClientRect().top : innerHeight)) - 10;
     let sc = node.parentElement;
     for (; sc && sc !== document.body && sc !== root; sc = sc.parentElement) { const c = getComputedStyle(sc); if (/(auto|scroll)/.test(c.overflowY) && sc.scrollHeight > sc.clientHeight + 2) break; }
     const inner = sc && sc !== document.body && sc !== root;
@@ -239,13 +287,17 @@ ${scrub(s.text)}`)).join("\n\n")}const visible=()=>isManager()?list:list.filter(
   }
 
   function paint() {
+    if (!PH.matches && !root.classList.contains('ph')) { if (wasOn) { wasOn = false; document.getElementById('phFold')?.remove(); if (bar && !bar.hidden) bar.hidden = true; for (const c of ['ph-fold', 'ph-modal', 'ph-away', 'ph-guide-off', 'ph-ring-panel', 'ph-modal-noact']) root.classList.remove(c); } return; }
+    wasOn = true;
+    { const tb = document.getElementById('workbookTabs'), th = tb ? Math.round(tb.getBoundingClientRect().height) + 'px' : ''; if (th && th !== '0px' && root.style.getPropertyValue('--phTabsH') !== th) root.style.setProperty('--phTabsH', th); }
     const on = PH.matches, card = document.getElementById('hmCard'), guide = mode() === 'guide';
-    if (on && !booted && window.__boardHelp) { booted = true; if (innerHeight < 520) folded = true; if (get() !== 'off') window.__boardHelp.setMode('guide'); }
+    if (on && !booted && window.__boardHelp) { booted = true; if (innerHeight < 520) folded = true; if (get() !== 'off') { try { window.__boardHelp.setMode?.('guide'); } catch (e) {} } }
     const panel = document.getElementById('officeItemsPanel'), modal = on && Boolean(panel && !panel.hidden && panel.getClientRects().length);
     root.classList.toggle('ph-modal', modal);
+    { const tg = document.querySelector('.hm-target'); root.classList.toggle('ph-ring-panel', modal && Boolean(tg && panel.contains(tg))); }
     root.classList.toggle('ph-modal-noact', modal && (card?.querySelector('.hm-acts button')?.textContent || '').trim() === 'Show me');
     root.classList.toggle('ph-fold', on && folded && !modal);
-    const away = on && Boolean(document.querySelector('#officeTrackerFilters[open], #recentReceipts[open], #officeTodoForm.ph-form-open, dialog[open]'));
+    const away = on && Boolean(document.querySelector('#officeTrackerFilters[open], #recentReceipts[open], #officeTodoForm.ph-form-open, dialog[open], #menuBtn[aria-expanded="true"]'));
     root.classList.toggle('ph-away', away);
     const fl = document.getElementById('officeTrackerFilters'), ff = fl?.querySelector('.office-form');
     if (on && fl?.open && ff && !ff.querySelector('#phFilterDone') && !fl.querySelector('#trkFilterShut')) {
@@ -266,10 +318,10 @@ ${scrub(s.text)}`)).join("\n\n")}const visible=()=>isManager()?list:list.filter(
       size(card);
     } else root.style.setProperty('--phCardH', '0px');
     // Guide off: one slim strip keeps the way back in sight.
-    const want = on && !guide && !window.__phoneView?.openId;
+    const want = on && !guide && !window.__phoneView?.openId && Boolean(window.__boardHelp?.setMode);
     if (want && !bar) {
       bar = document.createElement('button'); bar.type = 'button'; bar.id = 'phGuideOn';
-      bar.addEventListener('click', () => { set('on'); folded = false; window.__boardHelp?.setMode('guide'); paint(); });
+      bar.addEventListener('click', () => { set('on'); folded = false; try { window.__boardHelp?.setMode?.('guide'); } catch (e) {} paint(); });
       document.body.append(bar);
     }
     if (bar) {

@@ -3,7 +3,7 @@
 /* ===== Phone (640 and under): one list, tap a return to open it full screen ===== */
 #phHead[hidden] { display: none !important; }
 #phHead, .ph-sum, #phAddTask { display: none; }
-@media (max-width: 640px), (max-height: 520px) and (max-width: 960px) {
+@media (max-width: 640px), (max-height: 520px) and (max-width: 960px) and (pointer: coarse) {
   /* the page itself scrolls; nothing scrolls sideways */
   html.ph { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
   html.ph body { height: auto !important; min-height: 100dvh; overflow: visible !important; }
@@ -86,7 +86,7 @@
   html.ph body #workbookBody .ph-low:empty { display: none; }
   html.ph body #workbookBody tr[data-case-id].ph-open > td[data-column-key]::before { content: attr(data-ph-label) !important; position: static !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; opacity: 1 !important; inset: auto !important; }
   html.ph body #workbookBody tr[data-case-id].ph-open > td[data-column-key] > select { line-height: 42px !important; align-items: center !important; padding-block: 0 !important; }
-  html.ph body #workbookBody tr[data-case-id].ph-open > td.ph-foot { display: block !important; order: 20; margin-top: 22px; padding: 0 16px !important; border: 0 !important; background: transparent !important; text-align: center; }
+  html.ph body #workbookBody tr[data-case-id].ph-open > td.ph-foot { display: block !important; flex: 0 0 auto; height: auto !important; overflow: visible !important; order: 20; margin-top: 22px; padding: 0 16px !important; border: 0 !important; background: transparent !important; text-align: center; }
   html.ph body #workbookBody .ph-remove { min-height: 44px; padding: 0 18px; border: 1px solid #d9b3ad; border-radius: 10px; background: #fff; color: #8f2f22; font: 600 15px/1 Aptos, "Segoe UI", Arial, sans-serif; }
 
   /* top of the screen: three thin rows, not half the phone */
@@ -178,7 +178,7 @@
   html.ph body #workbookPrototype #workbookBody tr[data-case-id].ph-open.ph-open > td[data-column-key]::after, html.ph body #workbookPrototype #workbookBody tr[data-case-id].ph-open.ph-open > td :is(button, input, select)::before, html.ph body #workbookPrototype #workbookBody tr[data-case-id].ph-open.ph-open > td :is(button, input, select)::after { content: none !important; display: none !important; }
   html.ph body #workbookBody tr[data-case-id] .r2-name-pen { display: none !important; }
   /* Guide card: docked above the tabs, never floating over the work. */
-  html.ph body #hmCard { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 53px !important; width: auto !important; max-width: none !important; margin: 0 !important; box-sizing: border-box; zoom: 1 !important; border: 0 !important; border-top: 3px solid #12315a !important; border-radius: 16px 16px 0 0 !important; padding: 8px 14px 12px !important; box-shadow: 0 -8px 24px rgba(18,49,90,.2) !important; max-height: 62vh; overflow-y: auto; z-index: 2147482000 !important; background: #fff !important; }
+  html.ph body #hmCard { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: var(--phTabsH, 53px) !important; width: auto !important; max-width: none !important; margin: 0 !important; box-sizing: border-box; zoom: 1 !important; border: 0 !important; border-top: 3px solid #12315a !important; border-radius: 16px 16px 0 0 !important; padding: 8px 14px 12px !important; box-shadow: 0 -8px 24px rgba(18,49,90,.2) !important; max-height: 62vh; overflow-y: auto; z-index: 2147482000 !important; background: #fff !important; }
   html.ph.ph-lock body #hmCard { bottom: 0 !important; padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important; }
   html.ph body #hmCard .hm-steps { display: none !important; }
   html.ph body #hmCard { display: flex !important; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 0; }
@@ -198,16 +198,18 @@
   html.ph body #hmCard .hm-foot .hm-how::before { display: none !important; }
   html.ph.ph-fold body #hmCard > :not(.hm-head):not(.hm-title):not(.hm-tag), html.ph.ph-fold body #hmCard :is(.hm-acts, .hm-foot) > * { display: none !important; }
   html.ph.ph-fold body #hmCard .hm-title { margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  html.ph body { padding-bottom: calc(var(--phCardH, 0px) + 60px) !important; }
+  html.ph body { padding-bottom: calc(var(--phCardH, 0px) + var(--phTabsH, 53px) + 8px) !important; }
   html.ph.ph-guide-off body { padding-bottom: 104px !important; }
   html.ph body #workbookBody tr[data-case-id].ph-open { padding-bottom: calc(var(--phCardH, 0px) + 28px + env(safe-area-inset-bottom)) !important; }
   html.ph body .hm-shield { display: none !important; }
   html.ph body #workbookBody tr[data-case-id].ph-open > td.hm-target { background: #fff4cf !important; background-color: #fff4cf !important; box-shadow: inset 0 0 0 2px #d99a1c; }
-  html.ph body #phGuideOn { position: fixed; left: 0; right: 0; bottom: 53px; z-index: 110; height: 44px; border: 0; border-top: 1px solid #b9c6d6; background: #12315a; color: #fff; font: 700 15px/1 Aptos, "Segoe UI", Arial, sans-serif; text-align: center; }
+  html.ph body #phGuideOn { position: fixed; left: 0; right: 0; bottom: var(--phTabsH, 53px); z-index: 110; height: 44px; border: 0; border-top: 1px solid #b9c6d6; background: #12315a; color: #fff; font: 700 15px/1 Aptos, "Segoe UI", Arial, sans-serif; text-align: center; }
   html.ph body #phGuideOn[hidden] { display: none !important; }
   html.ph body #hmCard .hm-tag { max-width: 52%; }
   html.ph body #hmCard .hm-count { flex: 1 1 0 !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  html.ph body .hm-ring, html.ph body .hm-fly { z-index: 2147481990 !important; }
+  html.ph body .hm-ring, html.ph body .hm-fly { z-index: 122 !important; }
+  html.ph.ph-ring-panel body .hm-ring { z-index: 141 !important; }
+  html.ph.ph-modal:not(.ph-ring-panel) body .hm-ring { display: none !important; }
   html.ph.ph-modal body #hmCard { bottom: 0 !important; }
   html.ph.ph-modal body #hmCard > :not(.hm-head):not(.hm-title):not(.hm-tag):not(.hm-acts), html.ph.ph-modal body #hmCard .hm-foot > *, html.ph.ph-modal body #hmCard .hm-acts > :not(:first-child), html.ph.ph-modal body #hmCard #phFold { display: none !important; }
   html.ph.ph-modal body #hmCard .hm-title { margin: 4px 0 8px !important; font-size: 15.5px !important; }
@@ -224,8 +226,19 @@
   html.ph body #officeTrackerFilters .office-form label:has(select) { display: flex !important; flex-direction: column; align-items: stretch; gap: 4px; text-align: left; }
   html.ph body #officeTrackerFilters .office-form select { width: 100% !important; min-height: 44px; font-size: 16px !important; }
   html.ph body #phFilterDone { grid-column: 1 / -1; min-height: 48px; margin-top: 6px; border: 0; border-radius: 10px; background: #12315a; color: #fff; font: 700 16px/1 Aptos, "Segoe UI", Arial, sans-serif; }
+  html.ph body #phHead #phSaved { margin-left: auto; padding: 5px 10px; border-radius: 14px; background: #1f7a45; color: #fff; font: 700 13.5px/1 Aptos, "Segoe UI", Arial, sans-serif; white-space: nowrap; }
+  html.ph body #phHead #phSaved[hidden] { display: none !important; }
+  html.ph body #workbookBody tr.ph-new > td { background: #e8f5ec !important; transition: background 1s; }
+  html.ph body #workbookBody tr[data-case-id].ph-open > td[data-column-key] > select { padding-right: 34px !important; text-overflow: ellipsis; }
+  html.ph body #hmCard .hm-acts > .hm-skip { border: 1px solid #d5dce6 !important; background: #fff !important; }
+  html.ph body #hmCard:not(:has(.hm-tag)):has(.hm-steps) .hm-steps { display: flex !important; order: 5; flex: 1 1 100%; overflow-x: auto; gap: 6px; margin: 6px 0 !important; }
+  html.ph body #hmCard { max-height: 52vh !important; }
+}
+@media (max-height: 620px) and (max-width: 640px), (max-height: 520px) and (max-width: 960px) and (pointer: coarse) {
+  html.ph:not(.ph-fold) body #hmCard .hm-body { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html.ph body #hmCard .hm-acts > button:first-child { min-height: 44px; }
 }
 #phFilterDone { display: none; }
-@media (max-width: 640px), (max-height: 520px) and (max-width: 960px) { html.ph body #phFilterDone { display: block; } }
+@media (max-width: 640px), (max-height: 520px) and (max-width: 960px) and (pointer: coarse) { html.ph body #phFilterDone { display: block; } }
 #phGuideOn { display: none; }
-@media (max-width: 640px), (max-height: 520px) and (max-width: 960px) { html.ph body #phGuideOn:not([hidden]) { display: block; } }
+@media (max-width: 640px), (max-height: 520px) and (max-width: 960px) and (pointer: coarse) { html.ph body #phGuideOn:not([hidden]) { display: block; } }
