@@ -1,14 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="opening">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#112f50">
+<meta name="description" content="Explore a fictional office. Try the front desk, preparer and manager roles. Use made-up details only. Refresh to start over.">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src data: 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Community Board · Practice Office</title>
-<script src="./practice.js"></script><script src="./office-client.js"></script>
-<link rel="stylesheet" href="./office-ui.css">
-  <script src="./intake-view.js"></script>
-  <link rel="icon" href="data:,">
+<title>Community Board · Practice office</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23112f50'/%3E%3Cpath stroke='%23fff' stroke-width='2.5' fill='none' d='M7 8h18v16H7zM7 13h18M13 13v11'/%3E%3Cpath stroke='%2373dfbc' stroke-width='2.3' fill='none' d='m15 18 3 3 5-6'/%3E%3C/svg%3E">
+<style>
+@media screen {
+  html.opening body > :not(noscript):not(#practiceBoot){visibility:hidden!important}
+  html.opening #practiceBoot{position:fixed;inset:0;display:flex;overflow:auto;background:#f6f9fc;color:#153655;font:400 16px/1.5 "Segoe UI",sans-serif;z-index:2147483647;animation:delayed-entry .01s .3s both}
+  #practiceBoot>div{padding:24px;max-width:25rem;text-align:center;margin:auto}
+  #practiceBoot strong{display:block;font-size:1.35em;margin:4px 0 12px}
+  #practiceBoot .bootMessage{display:grid}
+  #practiceBoot span{display:block;grid-area:1/1}
+  #practiceBoot #bootRetry{visibility:hidden;animation:delayed-retry .01s 9s forwards}
+  #practiceBoot #bootRetry a{display:block;width:fit-content;margin:20px auto 0;border-radius:7px;background:#126749;color:white;padding:12px 18px;text-decoration:none;font-weight:600}
+  #practiceBoot #bootRetry a:focus-visible{outline:3px solid #1c5698;outline-offset:4px}
+  #practiceBoot #bootWait{animation:delayed-hide .01s 9s forwards}
+  html.boot-failed #bootWait{display:none}
+  html.boot-failed #practiceBoot,html.boot-failed #practiceBoot #bootRetry{visibility:visible;animation:none}
+  @keyframes delayed-hide{to{visibility:hidden}}
+  @keyframes delayed-retry{to{visibility:visible}}
+  @keyframes delayed-entry{from{opacity:0}to{opacity:1}}
+}
+@media print{#practiceBoot{display:none}}
+</style><noscript><style>html.opening #practiceBoot{display:none}html.opening body>noscript{display:block;margin:2rem auto;padding:1.5rem;max-width:32rem;line-height:1.6;color:#153655}html.opening body>noscript::before{content:"Community Board";display:block;font-size:1.35rem;font-weight:700;margin-bottom:.65rem}</style></noscript>
+<script src="./practice.js?v=ede7ebf59399"></script><script src="./office-client.js?v=83a4cfa1974d"></script>
+<link rel="stylesheet" href="./office-ui.css?v=25dcc38fdec6">
+  <script src="./intake-view.js?v=b4ff7166e454"></script>
+
   <style>:root {
   --ink: #171b20;
   --muted: #647068;
@@ -1374,8 +1397,20 @@ body.coach-list-enter .list-pane {
 .rehearsal-job-open{appearance:none;border:0;background:transparent;text-align:left;padding:4px 0;margin:0;cursor:pointer;font:inherit;font-weight:750;line-height:1.35}
 .rehearsal-job-open:hover{text-decoration:underline;text-underline-offset:3px;color:#062f66}
 .rehearsal-job-open:focus-visible{outline:3px solid #9cb0cb;outline-offset:2px}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23073c82%27/%3E%3Cpath d=%27M10 9l12 14M22 9L10 23%27 stroke=%27white%27 stroke-width=%273.4%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"><link rel="stylesheet" href="./practice.css"></head>
+</style><link rel="stylesheet" href="./practice.css?v=aa0217fa9c31"></head>
 <body data-prototype="workbook"><noscript>This practice office needs JavaScript. Enable it or ask the sender to walk through the Board with you.</noscript>
+<div id="practiceBoot" role="status">
+  <div>
+    <svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#06775c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 9h18 M9 9v11 M12 14l2 2 4-4"/></svg>
+    <strong>Community Board</strong>
+    <div class="bootMessage">
+    <span id="bootWait">Opening the practice office…</span>
+    <span id="bootRetry">The practice office hasn’t finished loading. Check your connection and try again.
+      <a href="./">Reload practice board</a>
+    </span>
+    </div>
+  </div>
+</div>
 <div id="demoInfo"><b>Practice Office</b><span>Fictional records only. Refresh to reset.</span></div>
   <header class="topbar">
     <button type="button" class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
@@ -1388,7 +1423,7 @@ body.coach-list-enter .list-pane {
     </div>
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-      <input id="returnSearch" type="search" placeholder="Find a client" autocomplete="off" aria-label="Find a client">
+      <input id="returnSearch" type="search" aria-controls="officeSearchResults" enterkeyhint="search" placeholder="Find a client" autocomplete="off" aria-label="Find a client">
     </label>
     <button type="button" class="presence-toggle" id="presenceBtn" aria-expanded="false" aria-controls="presencePanel">
       <span class="presence-dots" id="presenceDots" aria-hidden="true"></span><span id="presenceSummary">1 online</span>
@@ -1455,13 +1490,13 @@ body.coach-list-enter .list-pane {
       <div class="receipt-top">
         <form method="dialog"><button type="submit" autofocus>Close</button></form>
         <h2 id="receiptTitle">Drop-off history</h2>
-        <p>What clients have dropped off lately, newest first.</p>
+        <p>Paperwork logged in Open Items, newest first.</p>
         <div class="receipt-controls">
           <label>Find a client<input type="search" id="receiptQuery" autocomplete="off" placeholder="Client, year, form or staff"></label>
           <label>Show<select id="receiptView">
-            <option value="all">Every return</option>
-            <option value="clear">Waiting on client, everything now in</option>
-            <option value="partial">Waiting on client, still missing something</option>
+            <option value="all">All drop-offs</option>
+            <option value="clear">Waiting · All items in</option>
+            <option value="partial">Waiting · Items missing</option>
           </select></label>
         </div>
         <div class="receipt-count"><span id="receiptTally" role="status"></span><button type="button" id="receiptMore" hidden>Show 50 more</button></div>
@@ -1509,7 +1544,7 @@ body.coach-list-enter .list-pane {
       <div class="workbook-h-rail" id="workbookHRail" role="scrollbar" aria-label="Scroll workbook fields horizontally" aria-controls="workbookScroll" aria-orientation="horizontal" tabindex="-1"><div id="workbookHThumb"></div></div>
       <div class="workbook-v-rail" id="workbookVRail" role="scrollbar" aria-label="Scroll workbook rows" aria-controls="workbookScroll" aria-orientation="vertical" tabindex="-1"><div id="workbookVThumb"></div></div>
       <div class="workbook-scroll-corner" aria-hidden="true"></div>
-      <div class="workbook-tabs" id="workbookTabs" role="tablist" aria-label="Workbook sheets">
+      <div class="workbook-tabs" id="workbookTabs"><div class="practice-tabs" role="tablist" aria-label="Worksheets">
         <button type="button" class="workbook-sheet-tab is-active" data-workbook-sheet="returns" role="tab" aria-selected="true">Returns</button>
         <button type="button" class="workbook-sheet-tab" data-workbook-sheet="tasks" role="tab" aria-selected="false">Tasks</button>
         <button type="button" class="workbook-sheet-tab" data-workbook-sheet="audit" role="tab" aria-selected="false" hidden>Audit log</button>
@@ -1517,7 +1552,7 @@ body.coach-list-enter .list-pane {
         <button type="button" class="workbook-sheet-tab" data-workbook-sheet="payroll" role="tab" aria-selected="false">Payroll</button>
         <button type="button" class="workbook-sheet-tab" data-workbook-sheet="personal" role="tab" aria-selected="false">Personal</button>
         <button type="button" class="workbook-sheet-tab" data-workbook-sheet="settings" id="workbookSettingsTab" role="tab" aria-selected="false" hidden>Settings</button>
-        <span id="workbookStatus"></span>
+        </div><span id="workbookStatus"></span>
       </div>
       <aside class="workbook-activity-slot" id="workbookActivitySlot" aria-label="Practice activity dock"></aside>
     </section>
@@ -1536,22 +1571,22 @@ body.coach-list-enter .list-pane {
       </div>
     </form>
   </dialog>
-  <dialog class="dialog" id="returnDialog">
+  <dialog class="dialog" id="returnDialog" aria-labelledby="returnDialogTitle">
     
-    <form id="returnForm" novalidate>
+    <form id="returnForm" autocomplete="off" novalidate>
       <div class="dialog-head">
-        <div><h2>Add return</h2><p id="returnDialogMeta">One client can have several returns</p></div>
+        <div><h2 id="returnDialogTitle">Add return</h2><p id="returnDialogMeta">Use a fictional client. Check the tax year.</p></div>
         <button type="button" class="dialog-x" data-close-dialog="returnDialog" aria-label="Close">×</button>
       </div>
       <div class="fields">
         <label class="field wide"><span>Client</span><select id="returnAccountChoice" name="accountChoice"><option value="">New client</option></select></label>
-        <label class="field wide"><span>Client Name</span><input id="returnClient" name="client" required maxlength="240"></label>
+        <label class="field wide"><span>Client Name</span><input id="returnClient" autofocus name="client" required maxlength="240"></label>
         <p id="returnDuplicateNotice" class="field wide" role="alert" hidden></p>
         <input id="returnAccountId" name="accountId" type="hidden">
         <input id="returnCaseId" name="caseId" type="hidden">
         <label class="field"><span>Drop Off Date</span><input id="returnDropOffDate" name="dropOffDate" type="date"></label>
-        <label class="field"><span>Tax Year</span><input id="returnTaxYear" name="taxYear" type="number" min="1900" max="2100" required></label>
         <label class="field"><span>Entity Type</span><select id="returnFormType" name="form"></select></label>
+        <label class="field"><span>Tax Year</span><input id="returnTaxYear" name="taxYear" type="number" min="1900" max="2100" required></label>
         <label class="field" hidden><span>Office target date</span><input id="returnDeadline" name="deadline" type="date"></label>
         <label class="field wide" id="returnFormTypeOtherField" hidden><span>Other return type</span><input id="returnFormTypeOther" maxlength="40" placeholder="Enter the form or return name"></label>
         <div class="field wide" hidden><span>Add forms or schedules</span><div class="form-add-line"><input id="returnIncludedFormInput" list="includedFormOptions" maxlength="80" placeholder="Schedule C or Form 8949"><button type="button" class="secondary-small" id="addIncludedForm">Add</button></div><datalist id="includedFormOptions"><option value="Schedule A"></option><option value="Schedule B"></option><option value="Schedule C"></option><option value="Schedule D"></option><option value="Schedule E"></option><option value="Schedule K-1"></option><option value="Form 8949"></option><option value="Form 1125-A"></option></datalist><div class="form-chip-editor" id="returnIncludedFormChips" aria-live="polite"></div></div>
@@ -1672,14 +1707,14 @@ body.coach-list-enter .list-pane {
     </form>
   </dialog>
 
-  <dialog class="dialog" id="removeDialog">
+  <dialog class="dialog" id="removeDialog" aria-labelledby="removeDialogTitle">
     <form id="removeForm">
       <div class="dialog-head">
-        <div><h2>Remove return</h2><p id="removeReturnName"></p></div>
+        <div><h2 id="removeDialogTitle">Remove return</h2><p id="removeReturnName"></p></div>
         <button type="button" class="dialog-x" data-close-dialog="removeDialog" aria-label="Close">×</button>
       </div>
       <p>This takes the return off the list and keeps its history. Undo right away, or bring it back later from Removed returns in the menu.</p>
-      <label class="field"><span>Reason</span><input id="removeReason" required maxlength="120" value="Entered by mistake"></label>
+      <label class="field"><span>Reason</span><input id="removeReason" autofocus required maxlength="120" value="Entered by mistake"></label>
       <div class="dialog-actions">
         <button type="button" class="secondary-small" data-close-dialog="removeDialog">Cancel</button>
         <button type="submit" class="secondary-small danger">Remove return</button>
@@ -1710,13 +1745,13 @@ body.coach-list-enter .list-pane {
 </dialog>
 
   
-  <script src="./board-domain.js"></script>
-  <script src="./sheet1.js"></script><script src="./sheet2.js"></script>
-<script src="./number-check.js"></script>
-<script src="./office-sheets.js"></script>
-<script src="./season-ui.js"></script>
+  <script src="./board-domain.js?v=c83bff638676"></script>
+  <script src="./sheet1.js?v=32576314da4f"></script><script src="./sheet2.js?v=fd311c5eb348"></script>
+<script src="./number-check.js?v=b728106b6ccf"></script>
+<script src="./office-sheets.js?v=4636ddb9c0be"></script>
+<script src="./season-ui.js?v=487c1720e0e8"></script>
   
   
-<script src="./sheet3.js"></script>
-<script src="./desk.js"></script></body>
+<script src="./sheet3.js?v=22557a2cf016"></script>
+<script src="./desk.js?v=4c576b7460bf"></script></body>
 </html>
