@@ -28,7 +28,7 @@
 }
 @media print{#practiceBoot{display:none}}
 </style><noscript><style>html.opening #practiceBoot{display:none}html.opening body>noscript{display:block;margin:2rem auto;padding:1.5rem;max-width:32rem;line-height:1.6;color:#153655}html.opening body>noscript::before{content:"Community Board";display:block;font-size:1.35rem;font-weight:700;margin-bottom:.65rem}</style></noscript>
-<script src="./practice.js?v=5db1f266e782"></script><script src="./office-client.js?v=c74b76a1858f"></script>
+<script src="./practice.js?v=474b9bd19926"></script><script src="./office-client.js?v=e2e7c8bccd0d"></script>
 <link rel="stylesheet" href="./office-ui.css?v=25dcc38fdec6">
   <script src="./intake-view.js?v=b4ff7166e454"></script>
 
@@ -1397,7 +1397,7 @@ body.coach-list-enter .list-pane {
 .rehearsal-job-open{appearance:none;border:0;background:transparent;text-align:left;padding:4px 0;margin:0;cursor:pointer;font:inherit;font-weight:750;line-height:1.35}
 .rehearsal-job-open:hover{text-decoration:underline;text-underline-offset:3px;color:#062f66}
 .rehearsal-job-open:focus-visible{outline:3px solid #9cb0cb;outline-offset:2px}
-</style><link rel="stylesheet" href="./practice.css?v=7515390f8705"></head>
+</style><link rel="stylesheet" href="./practice.css?v=01e2f71eab3d"></head>
 <body data-prototype="workbook"><noscript>This practice office needs JavaScript. Enable it or ask the sender to walk through the Board with you.</noscript>
 <div id="practiceBoot" role="status">
   <div>
@@ -1423,7 +1423,7 @@ body.coach-list-enter .list-pane {
     </div>
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-      <input id="returnSearch" type="search" aria-controls="officeSearchResults" enterkeyhint="search" placeholder="Find a client" autocomplete="off" aria-label="Find a client">
+      <input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnSearch" type="search" aria-controls="officeSearchResults" enterkeyhint="search" placeholder="Find a client" autocomplete="off" aria-label="Find a client">
     </label>
     <button type="button" class="presence-toggle" id="presenceBtn" aria-expanded="false" aria-controls="presencePanel">
       <span class="presence-dots" id="presenceDots" aria-hidden="true"></span><span id="presenceSummary">1 online</span>
@@ -1434,6 +1434,56 @@ body.coach-list-enter .list-pane {
     </label>
   </header>
 
+
+  <dialog id="activityDialog" data-office-back aria-labelledby="activityTitle" aria-describedby="activityScope activityNotice">
+    <div class="activity-desk">
+      <div class="activity-heading">
+        <h2 id="activityTitle" tabindex="-1" autofocus>Activity</h2>
+        <button type="button" id="activityClose" aria-label="Close activity">Close</button>
+      </div>
+      <div id="activityScroll">
+        <div class="activity-context">
+          <strong id="activityScope"></strong>
+          <button type="button" id="activityAll">All activity</button>
+        </div>
+        <div class="activity-tools" role="search" aria-label="Find changes">
+          <label class="activity-find">Search
+            <input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off type="search" id="activitySearch" placeholder="Name, year or reason" autocomplete="off" maxlength="200">
+          </label>
+          <button type="button" id="activityFilters" aria-expanded="false" aria-controls="activityOptions">Filters</button>
+          <div id="activityOptions">
+            <label>Changed by<select id="activityActor"></select></label>
+            <label>Date<select id="activityDate"></select></label>
+            <label>Sheet<select id="activitySheet"></select></label>
+            <label>Field<select id="activityField"></select></label>
+          </div>
+          <button type="button" id="activityClear" aria-label="Clear filters and search">Clear</button>
+        </div>
+        <div class="activity-state">
+          <span id="activityCount" role="status" aria-live="polite" aria-atomic="true"></span>
+          <span id="activityOrder">Newest first · Chicago time</span>
+        </div>
+        <div id="activityResults" role="table" aria-label="Saved changes">
+          <div class="activity-labels" role="row">
+            <div role="columnheader">When</div>
+            <div role="columnheader">Changed by</div>
+            <div role="columnheader" id="activityRecord">Client or task</div>
+            <div role="columnheader">Field</div>
+            <div role="columnheader">Before</div>
+            <div role="columnheader">After</div>
+            <div role="columnheader">Reason</div>
+          </div>
+          <div id="activityRows" role="rowgroup"></div>
+        </div>
+        <div id="activityEmpty" hidden>
+          <strong id="activityEmptyTitle"></strong>
+          <p id="activityEmptyHint"></p>
+          <button type="button" id="activityRetry" hidden>Try again</button>
+        </div>
+        <p id="activityNotice">Only changes saved in this practice tab appear here. Refreshing the page clears them.</p>
+      </div>
+    </div>
+  </dialog>
   <div class="scrim" id="scrim"></div>
   <nav class="drawer" id="drawer" aria-label="Menu" inert>
     <div class="drawer-head">
@@ -1493,7 +1543,7 @@ body.coach-list-enter .list-pane {
         <p>Requested paperwork across all returns, newest log first.</p>
         <button type="button" id="receiptRecord">Record paperwork received</button>
         <div class="receipt-controls">
-          <label>Find paperwork<input type="search" id="receiptQuery" autocomplete="off" placeholder="Client, year, item, note or staff"></label>
+          <label>Find paperwork<input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off type="search" id="receiptQuery" autocomplete="off" placeholder="Client, year, item, note or staff"></label>
           <label>Show<select id="receiptView">
             <option value="all">All paperwork received</option>
             <option value="clear">Waiting · All requests received</option>
@@ -1517,10 +1567,11 @@ body.coach-list-enter .list-pane {
           <button type="button" id="recordPaperwork" hidden>Record paperwork received</button>
           <button type="button" id="jumpItems" disabled>Open Items</button>
           <button type="button" id="jumpNotes" disabled>Review Notes</button>
+          <button type="button" id="returnHistory" aria-haspopup="dialog" hidden>Return history</button>
           <button type="button" id="removeSelectedReturn" hidden>Remove return</button>
         </div>
         <div class="workbook-actions">
-        <div class="workbook-task-actions" id="workbookTaskActions" hidden><select id="taskFilter" aria-label="Task state"><option value="open">Open tasks</option><option value="waiting">Waiting</option><option value="complete">Completed</option><option value="all">All tasks</option></select><select id="taskAssigneeScope" aria-label="Whose work"><option value="mine">My work</option><option value="office">All office work</option></select><label id="taskFollowUpsDueLabel" for="taskFollowUpsDue"><input type="checkbox" id="taskFollowUpsDue"> Follow-ups due</label><button type="button" class="secondary-small" id="workbookAddTask">Add work</button><button type="button" class="secondary-small" id="taskUndo" disabled>Undo my change</button></div>
+        <div class="workbook-task-actions" id="workbookTaskActions" hidden><select id="taskFilter" aria-label="Task state"><option value="open">Open tasks</option><option value="waiting">Waiting</option><option value="complete">Completed</option><option value="all">All tasks</option></select><select id="taskAssigneeScope" aria-label="Whose work"><option value="mine">My work</option><option value="office">All office work</option></select><label id="taskFollowUpsDueLabel" for="taskFollowUpsDue"><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off type="checkbox" id="taskFollowUpsDue"> Follow-ups due</label><button type="button" class="secondary-small" id="workbookAddTask">Add work</button><button type="button" class="secondary-small" id="taskUndo" disabled>Undo my change</button></div>
         <div class="workbook-intake-tools" id="workbookIntakeTools">
           <div class="intake-control-row"><div class="intake-year-field">
           <label class="workbook-intake-year-label" for="workbookIntakeYear"><span class="year-long">Intake year</span><span class="year-short">Year</span></label>
@@ -1531,7 +1582,7 @@ body.coach-list-enter .list-pane {
           <p id="intakeYearWarning" class="office-error" role="status" hidden></p>
         </div>
         <label class="workbook-find-label" for="workbookFindReturn">Find</label>
-        <input id="workbookFindReturn" type="search" placeholder="Client or file" aria-label="Find return or file location">
+        <input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="workbookFindReturn" type="search" placeholder="Client or file" aria-label="Find return or file location">
         <button type="button" class="secondary-small" id="workbookAddReturn">Add return</button>
         <button type="button" class="secondary-small" id="workbookArchivedReturns" hidden>Removed returns</button>
         <button type="button" class="secondary-small" id="fileLocationAction">File location</button>
@@ -1583,16 +1634,16 @@ body.coach-list-enter .list-pane {
       </div>
       <div class="fields">
         <label class="field wide"><span>Client</span><select id="returnAccountChoice" name="accountChoice"><option value="">New client</option></select></label>
-        <label class="field wide"><span>Client Name</span><input id="returnClient" autofocus name="client" required maxlength="240"></label>
+        <label class="field wide"><span>Client Name</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnClient" autofocus name="client" required maxlength="240"></label>
         <p id="returnDuplicateNotice" class="field wide" role="alert" hidden></p>
-        <input id="returnAccountId" name="accountId" type="hidden">
-        <input id="returnCaseId" name="caseId" type="hidden">
-        <label class="field"><span>Drop Off Date</span><input id="returnDropOffDate" name="dropOffDate" type="date"></label>
+        <input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnAccountId" name="accountId" type="hidden">
+        <input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnCaseId" name="caseId" type="hidden">
+        <label class="field"><span>Drop Off Date</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnDropOffDate" name="dropOffDate" type="date"></label>
         <label class="field"><span>Entity Type</span><select id="returnFormType" name="form"></select></label>
-        <label class="field"><span>Tax Year</span><input id="returnTaxYear" name="taxYear" type="number" min="1900" max="2100" required></label>
-        <label class="field" hidden><span>Office target date</span><input id="returnDeadline" name="deadline" type="date"></label>
-        <label class="field wide" id="returnFormTypeOtherField" hidden><span>Other return type</span><input id="returnFormTypeOther" maxlength="40" placeholder="Enter the form or return name"></label>
-        <div class="field wide" hidden><span>Add forms or schedules</span><div class="form-add-line"><input id="returnIncludedFormInput" list="includedFormOptions" maxlength="80" placeholder="Schedule C or Form 8949"><button type="button" class="secondary-small" id="addIncludedForm">Add</button></div><datalist id="includedFormOptions"><option value="Schedule A"></option><option value="Schedule B"></option><option value="Schedule C"></option><option value="Schedule D"></option><option value="Schedule E"></option><option value="Schedule K-1"></option><option value="Form 8949"></option><option value="Form 1125-A"></option></datalist><div class="form-chip-editor" id="returnIncludedFormChips" aria-live="polite"></div></div>
+        <label class="field"><span>Tax Year</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnTaxYear" name="taxYear" type="number" min="1900" max="2100" required></label>
+        <label class="field" hidden><span>Office target date</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnDeadline" name="deadline" type="date"></label>
+        <label class="field wide" id="returnFormTypeOtherField" hidden><span>Other return type</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnFormTypeOther" maxlength="40" placeholder="Enter the form or return name"></label>
+        <div class="field wide" hidden><span>Add forms or schedules</span><div class="form-add-line"><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnIncludedFormInput" list="includedFormOptions" maxlength="80" placeholder="Schedule C or Form 8949"><button type="button" class="secondary-small" id="addIncludedForm">Add</button></div><datalist id="includedFormOptions"><option value="Schedule A"></option><option value="Schedule B"></option><option value="Schedule C"></option><option value="Schedule D"></option><option value="Schedule E"></option><option value="Schedule K-1"></option><option value="Form 8949"></option><option value="Form 1125-A"></option></datalist><div class="form-chip-editor" id="returnIncludedFormChips" aria-live="polite"></div></div>
         <label class="field" hidden><span>Preparer</span><select id="returnPreparer" name="preparer"></select></label>
         <label class="field" hidden><span>Reviewer</span><select id="returnReviewer" name="reviewer"></select></label>
       </div>
@@ -1610,9 +1661,9 @@ body.coach-list-enter .list-pane {
         <button type="button" class="dialog-x" data-close-dialog="taskDialog" aria-label="Close">×</button>
       </div>
       <div class="fields">
-        <label class="field wide"><span>Return</span><select id="taskCaseSelect" required></select></label><label class="field wide"><span>Job</span><input id="taskTitle" name="title" required maxlength="120"></label>
+        <label class="field wide"><span>Return</span><select id="taskCaseSelect" required></select></label><label class="field wide"><span>Job</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="taskTitle" name="title" required maxlength="120"></label>
         <label class="field"><span>Who</span><select id="taskAssignee" name="assignee"></select></label>
-        <label class="field due-field"><span>Due by</span><input id="taskDue" name="dueOn" type="date" required><span class="due-presets" id="duePresets" role="group" aria-label="Due date shortcuts"><button type="button" data-due-preset="today">Today</button><button type="button" data-due-preset="tomorrow">Tomorrow</button><button type="button" data-due-preset="week">1 week</button><button type="button" data-due-preset="deadline">Deadline</button></span></label>
+        <label class="field due-field"><span>Due by</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="taskDue" name="dueOn" type="date" required><span class="due-presets" id="duePresets" role="group" aria-label="Due date shortcuts"><button type="button" data-due-preset="today">Today</button><button type="button" data-due-preset="tomorrow">Tomorrow</button><button type="button" data-due-preset="week">1 week</button><button type="button" data-due-preset="deadline">Deadline</button></span></label>
       </div>
       <div class="dialog-actions">
         <button type="button" class="dialog-mark" data-open-markup>Mark this form</button>
@@ -1672,8 +1723,8 @@ body.coach-list-enter .list-pane {
       </div>
       <div class="fields">
         <label class="field"><span>Waiting for <b aria-hidden="true">*</b></span><select id="waitOn" required></select></label>
-        <label class="field"><span>Follow up on</span><input id="waitResumeOn" type="date"><small class="field-hint" id="waitResumeLabel"></small></label>
-        <label class="field wide"><span>Reason <b aria-hidden="true">*</b></span><input id="waitReason" required maxlength="120" placeholder="What does the next person need to know?"></label>
+        <label class="field"><span>Follow up on</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="waitResumeOn" type="date"><small class="field-hint" id="waitResumeLabel"></small></label>
+        <label class="field wide"><span>Reason <b aria-hidden="true">*</b></span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="waitReason" required maxlength="120" placeholder="What does the next person need to know?"></label>
         <label class="field"><span>Update source <b aria-hidden="true">*</b></span><select id="waitSource" required></select></label>
         <div class="wait-reporter"><span>Reported by</span><strong id="waitReporter"></strong></div>
         <p class="hold-boundary field wide" id="waitBoundary"></p>
@@ -1690,7 +1741,7 @@ body.coach-list-enter .list-pane {
       <div><h2 id="archivedReturnsTitle">Removed returns</h2><p>Bring a removed return back, with its history.</p></div>
       <button type="button" class="dialog-x" data-close-dialog="archivedReturnsDialog" aria-label="Close removed returns">×</button>
     </div>
-    <label class="field"><span>Find a removed return</span><input id="archivedReturnsFind" type="search"></label>
+    <label class="field"><span>Find a removed return</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="archivedReturnsFind" type="search"></label>
     <p id="archivedReturnsError" role="alert"></p>
     <div id="archivedReturnsList"></div>
     <div class="dialog-actions"><button type="button" class="secondary-small" data-close-dialog="archivedReturnsDialog">Close</button></div>
@@ -1716,8 +1767,8 @@ body.coach-list-enter .list-pane {
         <div><h2 id="removeDialogTitle">Remove return</h2><p id="removeReturnName"></p></div>
         <button type="button" class="dialog-x" data-close-dialog="removeDialog" aria-label="Close">×</button>
       </div>
-      <p>This takes the return off the list and keeps its history. Undo right away, or bring it back later from Removed returns in the menu.</p>
-      <label class="field"><span>Reason</span><input id="removeReason" autofocus required maxlength="120" value="Entered by mistake"></label>
+      <p>Your reason stays in manager Activity. Undo right away, or bring the return back later from Removed returns in the menu.</p>
+      <label class="field"><span>Reason</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="removeReason" autofocus required maxlength="120" value="Entered by mistake"></label>
       <div class="dialog-actions">
         <button type="button" class="secondary-small" data-close-dialog="removeDialog">Cancel</button>
         <button type="submit" class="secondary-small danger">Remove return</button>
@@ -1725,6 +1776,26 @@ body.coach-list-enter .list-pane {
     </form>
   </dialog>
 
+  <dialog id="transferDialog" data-office-back aria-labelledby="transferTitle" aria-describedby="transferNote transferWho">
+    <form id="transferForm">
+      <h2 id="transferTitle">Add a handoff reason</h2>
+      <p id="transferSubject"></p>
+      <p id="transferWho"></p>
+      <p id="transferNote">The assignment is saved. This reason goes to the manager’s Activity log. Use Review Notes for the next person.</p>
+      <div id="transferLabel">
+        <label for="transferReason">Reason for the change</label>
+        <span id="transferCount">0 / 160</span>
+      </div>
+      <textarea writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false id="transferReason" rows="3" maxlength="160" aria-describedby="transferCount transferTip" autofocus></textarea>
+      <p id="transferTip">Use made-up details only. You can save a reason once.</p>
+      <p id="transferAlert" role="alert" hidden></p>
+      <button type="button" id="transferDiscard" hidden>Discard reason</button>
+      <div class="transfer-controls">
+        <button type="button" id="transferCancel">Cancel</button>
+        <button type="submit" id="transferSave" disabled>Save reason</button>
+      </div>
+    </form>
+  </dialog>
   <div class="toast" id="statusToast" role="status" hidden></div>
   <button type="button" id="mark">Mark</button>
   <dialog id="annm" aria-hidden="true"></dialog>
@@ -1732,14 +1803,14 @@ body.coach-list-enter .list-pane {
   <form id="cellEditForm">
     <div class="dialog-head"><div><h2 id="cellEditTitle">Edit task</h2><p id="cellEditMeta"></p></div><button type="button" class="dialog-x" data-close-dialog="taskCellEditor" aria-label="Close editor">×</button></div>
     <div id="cellWaitFields" class="cell-fields">
-      <label class="field"><span>Waiting on</span><textarea id="editWaitingOn" rows="2" maxlength="800" placeholder="The exact document, answer or person needed"></textarea></label>
-      <label class="field"><span>Details <small>optional</small></span><textarea id="editWaitReason" rows="2" maxlength="2000"></textarea></label>
-      <div class="cell-two-fields"><label class="field"><span>Source</span><input id="editWaitSource" list="editWaitSources" maxlength="200" placeholder="How you know"></label><label class="field"><span>Follow up on <small>optional</small></span><input id="editFollowUp" type="date"></label></div>
+      <label class="field"><span>Waiting on</span><textarea writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false id="editWaitingOn" rows="2" maxlength="800" placeholder="The exact document, answer or person needed"></textarea></label>
+      <label class="field"><span>Details <small>optional</small></span><textarea writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false id="editWaitReason" rows="2" maxlength="2000"></textarea></label>
+      <div class="cell-two-fields"><label class="field"><span>Source</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="editWaitSource" list="editWaitSources" maxlength="200" placeholder="How you know"></label><label class="field"><span>Follow up on <small>optional</small></span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="editFollowUp" type="date"></label></div>
       <datalist id="editWaitSources"><option>Client call</option><option>Email or message</option><option>Staff update</option><option>Current office spreadsheet</option><option>Tax software or agency notice</option></datalist>
     </div>
     <div id="cellMetaFields" class="cell-fields" hidden>
-      <label class="field"><span>Task</span><textarea id="editTaskTitle" rows="2" maxlength="240"></textarea></label>
-      <div class="cell-two-fields"><label class="field"><span>Assigned to</span><select id="editTaskAssignee"></select></label><label class="field"><span>Due</span><input id="editTaskDue" type="date"></label></div>
+      <label class="field"><span>Task</span><textarea writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false id="editTaskTitle" rows="2" maxlength="240"></textarea></label>
+      <div class="cell-two-fields"><label class="field"><span>Assigned to</span><select id="editTaskAssignee"></select></label><label class="field"><span>Due</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="editTaskDue" type="date"></label></div>
     </div>
     <p class="cell-authority" id="cellEditAuthority"></p>
     <p id="cellEditError" class="cell-error" role="alert" hidden></p>
@@ -1749,12 +1820,12 @@ body.coach-list-enter .list-pane {
 
   
   <script src="./board-domain.js?v=c83bff638676"></script>
-  <script src="./sheet1.js?v=32576314da4f"></script><script src="./sheet2.js?v=9812da3e5bdd"></script>
+  <script src="./sheet1.js?v=32576314da4f"></script><script src="./sheet2.js?v=ec9a9fbc8638"></script>
 <script src="./number-check.js?v=b728106b6ccf"></script>
-<script src="./office-sheets.js?v=6b820c2074cf"></script>
-<script src="./season-ui.js?v=86849823737b"></script>
+<script src="./office-sheets.js?v=d20652244d57"></script>
+<script src="./season-ui.js?v=70e6a5b235d4"></script>
   
   
 <script src="./sheet3.js?v=22557a2cf016"></script>
-<script src="./desk.js?v=1e30685b3e18"></script></body>
+<script src="./desk.js?v=9996ef22104b"></script></body>
 </html>
