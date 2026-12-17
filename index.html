@@ -28,7 +28,7 @@
 }
 @media print{#practiceBoot{display:none}}
 </style><noscript><style>html.opening #practiceBoot{display:none}html.opening body>noscript{display:block;margin:2rem auto;padding:1.5rem;max-width:32rem;line-height:1.6;color:#153655}html.opening body>noscript::before{content:"Community Board";display:block;font-size:1.35rem;font-weight:700;margin-bottom:.65rem}</style></noscript>
-<script src="./practice.js?v=ede7ebf59399"></script><script src="./office-client.js?v=83a4cfa1974d"></script>
+<script src="./practice.js?v=5db1f266e782"></script><script src="./office-client.js?v=c74b76a1858f"></script>
 <link rel="stylesheet" href="./office-ui.css?v=25dcc38fdec6">
   <script src="./intake-view.js?v=b4ff7166e454"></script>
 
@@ -1397,7 +1397,7 @@ body.coach-list-enter .list-pane {
 .rehearsal-job-open{appearance:none;border:0;background:transparent;text-align:left;padding:4px 0;margin:0;cursor:pointer;font:inherit;font-weight:750;line-height:1.35}
 .rehearsal-job-open:hover{text-decoration:underline;text-underline-offset:3px;color:#062f66}
 .rehearsal-job-open:focus-visible{outline:3px solid #9cb0cb;outline-offset:2px}
-</style><link rel="stylesheet" href="./practice.css?v=aa0217fa9c31"></head>
+</style><link rel="stylesheet" href="./practice.css?v=7515390f8705"></head>
 <body data-prototype="workbook"><noscript>This practice office needs JavaScript. Enable it or ask the sender to walk through the Board with you.</noscript>
 <div id="practiceBoot" role="status">
   <div>
@@ -1489,14 +1489,16 @@ body.coach-list-enter .list-pane {
     <dialog id="recentReceipts" aria-labelledby="receiptTitle">
       <div class="receipt-top">
         <form method="dialog"><button type="submit" autofocus>Close</button></form>
-        <h2 id="receiptTitle">Drop-off history</h2>
-        <p>Paperwork logged in Open Items, newest first.</p>
+        <h2 id="receiptTitle">Recently received</h2>
+        <p>Requested paperwork across all returns, newest log first.</p>
+        <button type="button" id="receiptRecord">Record paperwork received</button>
         <div class="receipt-controls">
-          <label>Find a client<input type="search" id="receiptQuery" autocomplete="off" placeholder="Client, year, form or staff"></label>
+          <label>Find paperwork<input type="search" id="receiptQuery" autocomplete="off" placeholder="Client, year, item, note or staff"></label>
           <label>Show<select id="receiptView">
-            <option value="all">All drop-offs</option>
-            <option value="clear">Waiting · All items in</option>
-            <option value="partial">Waiting · Items missing</option>
+            <option value="all">All paperwork received</option>
+            <option value="clear">Waiting · All requests received</option>
+            <option value="partial">Waiting · Items still missing</option>
+            <option value="reopened">Reopened after receipt</option>
           </select></label>
         </div>
         <div class="receipt-count"><span id="receiptTally" role="status"></span><button type="button" id="receiptMore" hidden>Show 50 more</button></div>
@@ -1512,6 +1514,7 @@ body.coach-list-enter .list-pane {
         <span class="workbook-scroll-hint" id="workbookScrollHint">52 returns</span>
         <div id="returnTools" hidden role="group" aria-label="Selected return">
           <div id="selectionName"></div><div id="selectionFlag" hidden></div>
+          <button type="button" id="recordPaperwork" hidden>Record paperwork received</button>
           <button type="button" id="jumpItems" disabled>Open Items</button>
           <button type="button" id="jumpNotes" disabled>Review Notes</button>
           <button type="button" id="removeSelectedReturn" hidden>Remove return</button>
@@ -1532,7 +1535,7 @@ body.coach-list-enter .list-pane {
         <button type="button" class="secondary-small" id="workbookAddReturn">Add return</button>
         <button type="button" class="secondary-small" id="workbookArchivedReturns" hidden>Removed returns</button>
         <button type="button" class="secondary-small" id="fileLocationAction">File location</button>
-        <button type="button" class="secondary-small" id="showReceipts" aria-live="polite" aria-haspopup="dialog">Drop-off history</button>
+        <button type="button" class="secondary-small" id="showReceipts" aria-live="polite" aria-haspopup="dialog">Recently received</button>
         </div>
       </div>
       <div class="workbook-scroll" id="workbookScroll" tabindex="0">
@@ -1746,12 +1749,12 @@ body.coach-list-enter .list-pane {
 
   
   <script src="./board-domain.js?v=c83bff638676"></script>
-  <script src="./sheet1.js?v=32576314da4f"></script><script src="./sheet2.js?v=fd311c5eb348"></script>
+  <script src="./sheet1.js?v=32576314da4f"></script><script src="./sheet2.js?v=9812da3e5bdd"></script>
 <script src="./number-check.js?v=b728106b6ccf"></script>
-<script src="./office-sheets.js?v=4636ddb9c0be"></script>
-<script src="./season-ui.js?v=487c1720e0e8"></script>
+<script src="./office-sheets.js?v=6b820c2074cf"></script>
+<script src="./season-ui.js?v=86849823737b"></script>
   
   
 <script src="./sheet3.js?v=22557a2cf016"></script>
-<script src="./desk.js?v=581f2454f2e3"></script></body>
+<script src="./desk.js?v=1e30685b3e18"></script></body>
 </html>
