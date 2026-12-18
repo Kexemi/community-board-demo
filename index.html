@@ -28,7 +28,7 @@
 }
 @media print{#practiceBoot{display:none}}
 </style><noscript><style>html.opening #practiceBoot{display:none}html.opening body>noscript{display:block;margin:2rem auto;padding:1.5rem;max-width:32rem;line-height:1.6;color:#153655}html.opening body>noscript::before{content:"Community Board";display:block;font-size:1.35rem;font-weight:700;margin-bottom:.65rem}</style></noscript>
-<script src="./practice.js?v=474b9bd19926"></script><script src="./office-client.js?v=e2e7c8bccd0d"></script>
+<script src="./practice.js?v=1f38dffaf6c2"></script><script src="./office-client.js?v=9ecfa5219432"></script>
 <link rel="stylesheet" href="./office-ui.css?v=25dcc38fdec6">
   <script src="./intake-view.js?v=b4ff7166e454"></script>
 
@@ -1397,7 +1397,7 @@ body.coach-list-enter .list-pane {
 .rehearsal-job-open{appearance:none;border:0;background:transparent;text-align:left;padding:4px 0;margin:0;cursor:pointer;font:inherit;font-weight:750;line-height:1.35}
 .rehearsal-job-open:hover{text-decoration:underline;text-underline-offset:3px;color:#062f66}
 .rehearsal-job-open:focus-visible{outline:3px solid #9cb0cb;outline-offset:2px}
-</style><link rel="stylesheet" href="./practice.css?v=01e2f71eab3d"></head>
+</style><link rel="stylesheet" href="./practice.css?v=68db2bec2b3a"></head>
 <body data-prototype="workbook"><noscript>This practice office needs JavaScript. Enable it or ask the sender to walk through the Board with you.</noscript>
 <div id="practiceBoot" role="status">
   <div>
@@ -1483,6 +1483,63 @@ body.coach-list-enter .list-pane {
         <p id="activityNotice">Only changes saved in this practice tab appear here. Refreshing the page clears them.</p>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="officeSetup" aria-labelledby="setupTitle" aria-describedby="setupScope" data-office-back>
+    <form id="setupForm" novalidate autocomplete="off">
+      <div class="setup-head">
+        <div><h2 tabindex="-1" id="setupTitle" autofocus>Office setup</h2>
+          <p id="setupScope">All desks in this practice tab. Reload to reset.</p></div>
+        <button type="button" id="setupClose" aria-label="Close office setup">×</button>
+      </div>
+      <div id="setupTabs" role="group" aria-label="Office lists">
+        <button type="button" data-setup="stages" aria-pressed="true">Stages</button>
+        <button type="button" data-setup="locations" aria-pressed="false">Locations</button>
+        <button type="button" data-setup="guidance" aria-pressed="false">Guidance</button>
+        <button type="button" data-setup="waitDays" aria-pressed="false">Wait time</button>
+      </div>
+      <div id="setupArea" tabindex="-1">
+        <section id="setupStages" aria-label="Return stages">
+          <div class="setup-intro">
+            <p>Name the stages shown in Processing Point and Daily Work. Renaming keeps staff and days at each stage.</p>
+            <button type="button" id="setupAddStage">+ Add stage</button>
+          </div>
+          <div id="stageNames"></div>
+        </section>
+        <section id="setupLocations" aria-label="File locations" hidden>
+          <div class="setup-intro">
+            <p>Use these names for paperwork, returns and jobs. A renamed location keeps its folders and notes.</p>
+            <button type="button" id="setupAddLocation">+ Add location</button>
+          </div>
+          <div id="locationNames"></div>
+        </section>
+        <section id="setupGuidance" aria-label="Daily Work guidance" hidden>
+          <label for="guideStage">Processing point</label>
+          <select id="guideStage"></select>
+          <label for="guideInstruction">Instructions for this stage</label>
+          <textarea writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false id="guideInstruction" rows="3" maxlength="260" aria-describedby="guideHelp"></textarea>
+          <p id="guideHelp">These instructions appear in Daily Work for every return at this stage. Keep client details on the return.</p>
+          <label for="guideStaff" id="guideStaffName">Suggested staff member</label>
+          <select id="guideStaff" aria-describedby="guideRouting"></select>
+          <p id="guideRouting">Staff confirm each handoff before the assignment changes.</p>
+        </section>
+        <section id="setupWait" aria-label="Wait time" hidden>
+          <label for="setupDays">Check for stalled work after</label>
+          <div><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="setupDays" type="text" inputmode="numeric" maxlength="3" aria-describedby="setupDaysHelp"><span>days</span></div>
+          <p id="setupDaysHelp">Choose 1 to 365 days for the manager’s Daily Work list. This reminder leaves the assignment and stage alone.</p>
+        </section>
+      </div>
+      <div id="setupFoot">
+        <p role="alert" id="setupError" hidden></p>
+        <div id="setupButtons"><span role="status" id="setupStatus"></span>
+          <button type="button" id="setupCancel">Cancel</button>
+          <button type="submit" id="setupSave" disabled>Save changes</button></div>
+        <div id="setupDiscard" hidden><p>Discard your unsaved changes?</p>
+          <button type="button" id="setupKeep">Keep editing</button>
+          <button type="button" id="setupDrop">Discard changes</button>
+        </div>
+      </div>
+    </form>
   </dialog>
   <div class="scrim" id="scrim"></div>
   <nav class="drawer" id="drawer" aria-label="Menu" inert>
@@ -1641,6 +1698,9 @@ body.coach-list-enter .list-pane {
         <label class="field"><span>Drop Off Date</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnDropOffDate" name="dropOffDate" type="date"></label>
         <label class="field"><span>Entity Type</span><select id="returnFormType" name="form"></select></label>
         <label class="field"><span>Tax Year</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnTaxYear" name="taxYear" type="number" min="1900" max="2100" required></label>
+        <label hidden class="field reception-field"><span>Staff with return</span><select id="receptionStaff" required></select></label>
+        <label hidden class="field reception-field"><span>Location</span><select id="receptionLocation" required></select></label>
+        <label hidden class="field wide reception-field"><span>Notes <small>(optional)</small></span><textarea writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false id="receptionNotes" rows="2" maxlength="2000" placeholder="Instructions for the next person"></textarea></label>
         <label class="field" hidden><span>Office target date</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnDeadline" name="deadline" type="date"></label>
         <label class="field wide" id="returnFormTypeOtherField" hidden><span>Other return type</span><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnFormTypeOther" maxlength="40" placeholder="Enter the form or return name"></label>
         <div class="field wide" hidden><span>Add forms or schedules</span><div class="form-add-line"><input writingsuggestions=false data-gram=false data-gram_editor=false data-enable-grammarly=false spellcheck=false autocorrect=off autocapitalize=off id="returnIncludedFormInput" list="includedFormOptions" maxlength="80" placeholder="Schedule C or Form 8949"><button type="button" class="secondary-small" id="addIncludedForm">Add</button></div><datalist id="includedFormOptions"><option value="Schedule A"></option><option value="Schedule B"></option><option value="Schedule C"></option><option value="Schedule D"></option><option value="Schedule E"></option><option value="Schedule K-1"></option><option value="Form 8949"></option><option value="Form 1125-A"></option></datalist><div class="form-chip-editor" id="returnIncludedFormChips" aria-live="polite"></div></div>
@@ -1820,12 +1880,12 @@ body.coach-list-enter .list-pane {
 
   
   <script src="./board-domain.js?v=c83bff638676"></script>
-  <script src="./sheet1.js?v=32576314da4f"></script><script src="./sheet2.js?v=ec9a9fbc8638"></script>
+  <script src="./sheet1.js?v=32576314da4f"></script><script src="./sheet2.js?v=8efca805253a"></script>
 <script src="./number-check.js?v=b728106b6ccf"></script>
-<script src="./office-sheets.js?v=d20652244d57"></script>
+<script src="./office-sheets.js?v=6f90c193a322"></script>
 <script src="./season-ui.js?v=70e6a5b235d4"></script>
   
   
 <script src="./sheet3.js?v=22557a2cf016"></script>
-<script src="./desk.js?v=9996ef22104b"></script></body>
+<script src="./desk.js?v=8d2b659e2360"></script></body>
 </html>
