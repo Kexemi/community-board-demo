@@ -615,3 +615,151 @@ html body #workbookBody input[data-sheet-field][readonly]{cursor:default!importa
     --pk-divider: rgba(28,48,67,.23) !important;
   }
 }
+
+/* The selected work item and its detail use one palette. Status and error
+   colors remain independent. */
+#dailyPage {--accent:#185c9d;--wash:#e9f3ff;--edge:#96b9df}
+#dailyPage [data-accent]:is([data-accent=review],[data-accent=pay]) {--accent:#60499c;--wash:#f1edfc;--edge:#b9ade1}
+#dailyPage [data-accent=tray] {--accent:#8c4b08;--wash:#fff2dc;--edge:#dcaf78}
+#dailyPage [data-accent]:is([data-accent=book],[data-accent=done]) {--accent:#0a6955;--wash:#e3f6ee;--edge:#82c2b2}
+#dailyPage [data-accent=checklist] {--accent:#096681;--wash:#e0f4fa;--edge:#86bfcd}
+#dailyPage [data-accent=lock] {--accent:#455872;--wash:#edf1f7;--edge:#a8b8ca}
+#dailyPage .dy-row[data-accent] .dy-symbol {background:var(--wash);color:var(--accent)}
+#dailyPage .dy-row[data-accent].is-current {background:var(--wash);border-color:var(--edge);box-shadow:inset 0 0 0 1px var(--edge)}
+#dailyPage .dy-row[data-accent].is-current .dy-symbol {background:var(--accent);color:white}
+#dailyPage .dy-row[data-accent].is-current :is(strong,.dy-icon:not(.dy-symbol *)),
+#dailyPage #dayDetail :is(.dy-kind,.dy-form,.dy-year,.dy-facts dd,.dy-linked strong,.dy-related .dy-icon) {color:var(--accent)}
+#dailyPage #dayDetail .dy-where {color:var(--accent);background:var(--wash)}
+#dailyPage #dayDetail button.dy-primary {background:var(--accent);border-color:var(--accent);color:white}
+@media(hover:hover){#dailyPage #dayDetail button.dy-primary:hover {background:color-mix(in srgb,var(--accent),black 14%)}}
+#dailyPage #dayDetail button.dy-primary:active {background:color-mix(in srgb,var(--accent),black 25%)}
+#dailyPage #dayDetail button.dy-second {color:var(--accent);border-color:var(--edge)}
+#dailyPage #dayDetail button.dy-second:hover {background:var(--wash);border-color:var(--accent)}
+#dailyPage .dy-overline .dy-headlinks,#dailyPage #dayDetail .dy-links {gap:.5em}
+#dailyPage #dayDetail .dy-links {margin:.7em 0 0}
+#dailyPage #dayDetail .dy-linked {padding:.95em;border:1px solid var(--edge);border-radius:.85em;background:#fff;margin:.9em 0;scroll-margin:.5em}
+#dailyPage #dayDetail .dy-linked .dy-log {color:#364e64}
+#dailyPage button:is(.dy-link,.dy-later),#dailyPage .dy-history summary,
+html body #activityDialog button:is(#activityClear,#activityAll),html body #paperworkDialog button.pw-link,
+html body #mineBox button.mine-toggle,html body #returnDialog button.not-them,html body #cbAssistant button.ca-jump,
+html body .practice-shell button {
+ color:var(--accent,#17538a);background:var(--wash,#eef5fc);border:1px solid var(--edge,#99b9d7)!important;
+ border-radius:.65em;min-height:44px;padding:.48em .8em;text-decoration:none;box-shadow:0 1px 2px #1037540c;font-weight:600;
+}
+html body #cbAssistant button.ca-jump strong {text-decoration:none}
+#dailyPage button:is(.dy-link,.dy-later):hover,#dailyPage .dy-history summary:hover,
+html body #cbAssistant button.ca-jump:hover,html body #paperworkDialog button.pw-link:hover {
+ border-color:var(--accent,#17538a)!important;background:color-mix(in srgb,var(--accent,#17538a) 15%,white);
+}
+#dailyPage .dy-linked .dy-links button {flex:0 1 auto;max-width:100%}
+#dailyPage .dy-group {border:1px solid #dae4ed;background:#f2f6fa;border-radius:.65em;margin-block:.18em}
+#dailyPage .dy-group:hover {border-color:#9cb9d4;background:#e8f2fc}
+#dailyPage .dy-group .dy-total {background:white;color:#195789}
+#dailyPage #dayDetail .dy-arrived,#dailyPage #dayNotice.dy-arrived {outline:2px solid var(--accent);outline-offset:2px;background-color:var(--wash);border-radius:.55em}
+#dailyPage #dayDetail :is(.dy-intent,.dy-title).dy-arrived {border-radius:.24em}
+#dailyPage .dy-linked:focus {outline-color:var(--accent)}
+html body #demoInfo .demo-actions :is(.demo-link,#demoResetBtn) {background:#244567;border-color:#7896b3;color:#fff}
+html body #demoInfo .demo-actions :is(.demo-link,#demoResetBtn):hover {background:#31597e}
+html body #deskTaskDialog[data-completing]::backdrop {background:transparent;transition:background .14s ease-out}
+html body #deskTaskDialog[open]::backdrop {transition:background .14s ease-out}
+@media(prefers-reduced-motion:reduce){html body #deskTaskDialog[open]::backdrop{transition:none}}
+@media (forced-colors:none){
+ @supports(appearance:base-select){
+ @layer boardPicker {
+   :is(dialog,#officeWorkForm,#officeTodoForm,#officeItemsPanel,#returnFilterPanel) select:not([multiple],[size]){
+     background-image:var(--pk-arrow),linear-gradient(to right,var(--pk-divider) 1px,var(--pk-end) 1px)!important;
+     background-size:18px 18px,36px 100%!important;background-position:right 9px center,right center!important;
+     background-repeat:no-repeat!important;padding-inline-end:41px!important;
+   }
+ }
+ }
+}
+.dy-arrival-ring {position:fixed;pointer-events:none;z-index:2147483646;box-sizing:border-box;border:3px solid currentColor;border-radius:16px;box-shadow:0 0 0 2px #fff9,0 0 18px color-mix(in srgb,currentColor 30%,transparent)}
+@media (prefers-reduced-motion:reduce){.dy-arrival-ring{display:none}}
+html body #deskTaskDialog #deskTaskBody .dt-row :is(select,input[type=date]) {
+ box-sizing:border-box!important;height:max(46px,2.9em)!important;min-height:max(46px,2.9em)!important;line-height:1.3;
+}
+html body #deskTaskDialog :is(input,select,textarea,button){border-radius:10px}
+html body #deskTaskDialog {border-radius:20px}
+
+/* One native picker treatment including selects mounted after opening a dialog.
+   A layer lets these important appearance declarations outrank legacy per-form resets. */
+@supports (appearance:base-select) and selector(select::picker(select)) {
+ @layer boardPicker {
+  select:not([multiple],[size]), select:not([multiple],[size])::picker(select) {
+    appearance:base-select!important;
+  }
+  @media(forced-colors:none){select:not([multiple],[size])::picker-icon {display:none!important}}
+  select:not([multiple],[size])::picker(select) {
+    color:#19314a!important;background:#fff!important;
+    box-sizing:border-box;min-inline-size:min(anchor-size(width),calc(100vw - 16px))!important;
+    max-inline-size:min(max(26rem,anchor-size(width)),calc(100vw - 16px))!important;
+    max-block-size:min(26rem,52dvh)!important;overflow:auto;overscroll-behavior:contain;
+    padding:6px!important;margin-block:5px!important;border:1px solid var(--pk-border)!important;
+    border-radius:15px!important;box-shadow:0 12px 36px #0b294527,0 2px 8px #0b29451a!important;
+    font:inherit!important;font-size:max(16px,1em)!important;
+  }
+  select:not([multiple],[size]) option {
+    display:flex!important;align-items:center;min-height:max(44px,2.65em)!important;
+    white-space:normal!important;overflow-wrap:anywhere;line-height:1.25!important;
+    padding:.54em .75em!important;gap:.55em!important;border-radius:9px!important;
+    font-size:inherit!important;color:#19314a!important;cursor:pointer;
+  }
+  select:not([multiple],[size]) option::checkmark {content:'✓';color:#14568e}
+  select:not([multiple],[size]) option:checked {background:#deedff!important;color:#123c6a!important;font-weight:650!important}
+  select:not([multiple],[size]) option:disabled {color:#626d7a!important;cursor:default}
+  select:not([multiple],[size]) option:is(:hover,:focus-visible):enabled {background:#edf5ff!important;outline:2px solid #548ac3!important;outline-offset:-2px}
+  @media(prefers-reduced-motion:no-preference){
+    select:open::picker(select) {animation:board-unfold .16s ease-out}
+  }
+ }
+ @keyframes board-unfold {from{opacity:.25;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+html body #returnTools > button#removeSelectedReturn {
+ text-decoration:none!important;background:#fff6f4!important;border:1px solid #d59590!important;
+ border-radius:9px!important;min-height:40px!important;padding:5px 10px!important;
+}
+#dailyPage .dy-feedback-text:has(button) {flex-wrap:wrap}
+
+html body .board-options[popover] {
+  inset:auto;position:fixed;margin:0;width:max-content;box-sizing:border-box;
+  max-width:min(30em,calc(100vw - 16px));max-height:52dvh;overflow:auto;
+  padding:6px;background:white;color:#19314a;border:1px solid var(--pk-border);
+  border-radius:15px;box-shadow:0 12px 36px #0b294527,0 2px 8px #0b29451a;
+  font:500 16px/1.3 var(--practiceFont);overscroll-behavior:contain;outline:none;
+}
+html body .board-options [role=option] {
+  display:flex;gap:.5em;align-items:center;min-height:max(44px,2.65em);padding:.48em .6em;box-sizing:border-box;
+  cursor:pointer;border-radius:9px;white-space:normal;overflow-wrap:anywhere;
+}
+html body .board-options [role=option]::before {content:'';flex:none;width:1em}
+html body .board-options [aria-selected=true]::before {content:'✓';color:#14568e}
+html body .board-options [aria-selected=true] {background:#deedff;color:#123c6a;font-weight:650}
+html body .board-options [role=option][aria-disabled=true] {color:#626d7a;cursor:default}
+html body .board-options [role=option]:not([aria-disabled]):is(.current,:hover) {outline:2px solid #548ac3;outline-offset:-2px;background:#edf5ff}
+@media (prefers-reduced-motion:no-preference){
+  html body .board-options:popover-open {animation:board-list-in .16s ease-out}
+  @keyframes board-list-in {from{opacity:.25;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+html:not(.ph) body #workbookTabs button:is(#dailyTab,[data-workbook-sheet]):not([aria-selected=true]) {border:1px solid #b2c7dc!important;background:#fff!important;color:#184d80!important}
+html:not(.ph) body #workbookTabs button:is(#dailyTab,[data-workbook-sheet]):not([aria-selected=true]):hover {border-color:#739fc9!important;background:#e4f0ff!important}
+#dailyPage #dayDetail .dy-note {background:var(--wash);color:var(--accent)}
+#dailyPage #dayDetail .dy-links button {padding-inline:.8em}
+#dailyPage #dayDetail .dy-linked.dy-arrived button:not(:hover){background:white}
+#dailyPage #dayDetail .dy-links button[data-action^=finish-] {font-weight:650}
+html[data-display-contrast] #dailyPage button:is(.dy-link,.dy-later,.dy-second) {border-color:currentColor!important}
+html[data-display-contrast] #dailyPage #dayDetail .dy-linked {border-color:var(--accent)}
+@media (forced-colors:active) {
+  select::picker-icon {display:block!important}
+  #dailyPage button {border:1px solid ButtonText!important}
+}
+
+#dailyPage #dayDetail .dy-file-actions button {
+ color:var(--accent);background:var(--wash);border-color:var(--edge);
+}
+#dailyPage #dayDetail .dy-file-actions button[data-action=return] {
+ background:color-mix(in srgb,var(--accent) 12%,white);
+}
+#dailyPage #dayDetail .dy-file-actions button:is(:hover,:active) {
+ background:color-mix(in srgb,var(--accent) 18%,white);border-color:var(--accent)!important;
+}
