@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-52BmwI28aX6Ib8fSSM67KzFpPmemVhZCyC3Jwpe8XE4='; style-src 'sha256-HMLZ2BJIWfpGLclKo80jSdWr0CM9rp9cWQnl276wydY='; img-src data:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<title>Community Board | Practice a handoff</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:#173852;background:#edf3f7;--ink:#102f4c;--sea:#086365;--muted:#496378;--line:#c5d3dd;--paper:#f1cf78;--mint:#d6f3ed}
+body,h1,h2,h3,p{margin:0}
+body{min-width:0}
+button{font:inherit;font-weight:600;color:var(--ink);cursor:pointer;border:1px solid #a7bbc9;border-radius:7px;background:#fff;padding:10px 15px;min-height:44px;line-height:1.27;touch-action:manipulation}
+button:hover{background:#f0f7fa;border-color:#477489}
+:focus-visible{outline:3px solid #bb5005;outline-offset:3px}
+button:active{transform:translateY(1px)}
+button:disabled{cursor:default}
+.wrap{max-width:1176px;width:92%;margin:auto}
+header{background:var(--ink);color:white}
+header .wrap, .brand, .notice .wrap,.intro, .filehead,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .wrap{min-height:68px}
+.brand{font-size:22px;letter-spacing:-.65px;font-weight:700;gap:11px}
+#reset{background:none;color:white;border-color:#7091a6;font-size:15px}
+#reset:hover{background:#234968}
+.notice{background:#fff6d8;color:#523e0f;border-bottom:1px solid #e4d5aa}
+.notice .wrap{justify-content:flex-start;padding:9px 0;gap:12px;font-size:15px}
+.notice strong{white-space:nowrap}
+.intro{margin:26px 0 24px;gap:20px;flex-wrap:wrap}
+h1{font-size:clamp(25px,2.5vw,34px);line-height:1.14;letter-spacing:-1.1px;color:var(--ink);margin-bottom:6px}
+.intro p,.foot,.guide{color:var(--muted)}
+#desks{display:flex;gap:4px;background:#dce6ed;border-radius:11px;padding:4px}
+#desks button{display:grid;text-align:left;grid-template-columns:auto 1fr;gap:0 9px;align-items:center;background:none;border:1px solid transparent;padding:8px 14px;min-width:120px}
+#desks button:hover{background:#ecf5f9}
+#desks small{font-weight:400;font-size:13px}
+#desks i{grid-row:span 2;background:#fff;color:var(--ink);display:grid;place-items:center;border-radius:50%;width:30px;height:30px;font-style:normal}
+#desks [aria-pressed=true]{background:var(--ink);color:white}
+#desks [aria-pressed=true]:hover{background:#1b415e}
+#desks [aria-pressed=true] i{background:#8fe1d1}
+.workspace{display:grid;grid-template-columns: minmax(238px,27%) 1fr;gap:clamp(18px,3vw,42px);align-items:start}
+aside{padding-top:10px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.45px}
+h3{font-size:17px;line-height:1.3}
+#queue{margin-top:12px;border-block:1px solid var(--line)}
+#queue button{display:block;width:100%;padding:17px 15px 17px 18px;background:none;text-align:left;border:0;border-radius:0;border-left:5px solid transparent}
+#queue button+button{border-top:1px solid var(--line)}
+#queue span,#queue small{display:block;color:#3d5a6f;font-weight:400;font-size:15px;margin-top:4px}
+#queue strong{display:block;font-size:17px}
+#queue button[aria-current=true]{background:white;border-left-color:var(--sea)}
+#queue button:hover{background:#f7fbff}
+#queue small{color:var(--sea);font-weight:600;font-size:14px;margin-top:10px}
+.guide{padding:24px 12px 0 0;font-size:15px}
+.guide h3{margin-bottom:5px;color:#274962}
+#folder{min-width:0;scroll-margin-top:10px;outline:none}
+.tag{display:inline-block;position:relative;background:var(--paper);padding:8px 17px 5px;border-radius:9px 8px 0 0;font-size:15px;font-weight:700;color:#443317}
+.tag:after{content:"";position:absolute;right:-17px;top:0;border-bottom:36px solid var(--paper);border-right:21px solid transparent}
+.paper{position:relative;background:#fff;border-radius:0 12px 12px 12px;border-top:6px solid var(--paper);padding:clamp(18px,2.35vw,32px);box-shadow:0 4px 12px #203f5711,0 1px 2px #203f5720}
+.filehead{align-items:flex-start}
+.filehead h2{color:var(--ink);font-size:clamp(25px,2.15vw,33px);line-height:1.13;letter-spacing:-.8px;overflow-wrap:anywhere}
+.filehead p{color:var(--muted);margin-top:5px}
+.badge{background:var(--mint);color:#115853;display:inline-block;padding:6px 12px;border-radius:5px;font-weight:700;font-size:15px;white-space:nowrap}
+.route{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;margin:23px 0 20px;gap:5px}
+.route li{font-size:14px;color:var(--muted);border-top:4px solid #dbe4eb;padding:7px 2px 0}
+.route .past{border-color:#67c2b0;color:#276562}
+.route .here{border-color:var(--sea);color:#064d50;font-weight:700}
+.prompt{background:#f1f6fa;border-radius:8px;padding:19px 20px}
+.prompt p{margin:5px 0 0}
+.prompt .owner{font-size:20px;color:var(--ink);line-height:1.25;font-weight:700}
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.choices button{padding:10px 12px;background:white;font-size:15px;font-weight:500;text-align:left}
+.choices button[aria-pressed=true]{background:#e4f8f2;box-shadow:inset 0 0 0 1px var(--sea);border-color:var(--sea);color:#074a4e;font-weight:650}
+.choices button:hover{border-color:var(--sea)}
+.primary{background:var(--sea);color:white;border-color:var(--sea);font-size:16px;padding:12px 19px}
+.primary:hover{background:#064e50;color:white}
+.prompt .primary{margin-top:16px}
+#history{margin-top:21px}
+.log{display:flex;gap:12px;align-items:flex-start;border-top:1px solid #d8e2e9;margin-top:10px;padding-top:11px}
+.log i{min-width:29px;height:29px;background:#e5edf4;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;border-radius:50%}
+.log p{font-size:15px;color:#38556a;margin-top:2px}
+.log strong{font-size:15px}
+.foot{text-align:center;font-size:14px;margin:23px auto 28px;max-width:78ch}
+dialog{border:0;border-radius:13px;max-width:min(450px,94vw);color:var(--ink);padding:25px;box-shadow:0 20px 70px #132b4570}
+dialog::backdrop{background:#0d243ba6}
+dialog p{margin:13px 0}
+#confirmNote:not(:empty){background:#edf6fa;padding:12px;border-left:4px solid var(--sea)}
+.actions{justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:20px}
+.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip:focus{clip-path:none;top:10px;left:10px;width:auto;height:auto;z-index:10;background:white;padding:10px}
+@media(max-width:980px){.intro{margin:18px 0;gap:13px}.wrap{width:94%}.workspace{gap:16px;grid-template-columns:210px 1fr}#queue button{padding:14px 8px 14px 11px}.paper{padding:18px}}
+@media(max-width:760px){.workspace{display:flex;flex-direction:column}#folder{width:100%;order:-1}aside{width:100%;padding-top:4px}#desks{width:100%}#desks button{flex:1;display:block;text-align:center;min-width:0;padding:7px 1px}#desks i{display:none}#desks small{display:block;margin-top:2px}.guide{padding:15px 4px}.brand{font-size:18px;gap:6px}.brand svg{width:29px}header .wrap{min-height:58px}#reset{font-size:14px;padding:6px 10px}.notice .wrap{display:block;font-size:14px;padding:7px 0}.notice strong{margin-right:7px}.intro p{font-size:15px}.intro{margin-top:16px}.tag{font-size:14px}.filehead{flex-wrap:wrap;gap:8px}.filehead p{font-size:14px}.badge{font-size:14px;padding:4px 8px}.route{margin:16px 0}.route li{font-size:13px}.prompt{padding:15px}.prompt .owner{font-size:18px}.choices button,.prompt .primary{width:100%}.foot{text-align:left}.paper{padding:16px}.choices{gap:6px}#queue button{padding-left:14px}}
+@media(max-width:365px){.brand{font-size:16px}.brand svg{width:25px}#reset{padding:6px 8px}.paper{padding:13px}.prompt{padding:12px}.wrap{width:93%}.route li{font-size:12px}.actions button{width:100%}}
+@media(forced-colors:active){button[aria-pressed=true],button[aria-current=true],.here{outline:2px solid Highlight;outline-offset:-3px}}
+@media print{#reset,.choices,.primary,.guide{display:none}.workspace{display:block}aside{display:none}.paper{box-shadow:none}}
+.decide{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}.decide .primary{margin-top:0}#client:focus{outline:none}@media(max-width:760px){.decide button{width:100%}}
+@media(max-width:760px){.intro p{margin-top:3px;font-size:14px}.intro{gap:9px;margin:12px 0}.notice .wrap{font-size:13px}.route{margin:12px 0}.filehead p{margin-top:3px}.tag{padding-top:5px}.tag:after{border-bottom-width:29px}.prompt{padding:12px 14px}.choices{margin-top:8px}.decide{margin-top:11px}.filehead h2{font-size:23px}.badge{font-size:13px;padding:5px 7px}.intro h1{margin:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#folder">Skip to the open file</a>
+<header><div class="wrap">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 42 38" width="39" height="37"><path fill="#f1cf78" d="M2 8a4 4 0 0 1 4-4h10l5 5h16a3 3 0 0 1 3 3v18a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path fill="#fff" d="M7 13h28v14H7z"/><path fill="#53c4b5" d="M2 18h38v12a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path stroke="#102f4c" stroke-width="2" d="M15 24h12"/></svg>Community Board</div>
+<button id="reset" type="button">Start over</button>
+</div></header>
+<div class="notice"><div class="wrap"><strong>Fictional preview</strong><span>Play all three desks in one tab. No messages are sent. Reload to reset.</span></div></div>
+<main class="wrap">
+<section class="intro" aria-labelledby="heading"><div><h1 id="heading">Practice a handoff</h1><p id="hint">Follow a sample return from the front desk to review.</p></div>
+<nav id="desks" aria-label="Switch simulated desk"></nav></section>
+<div class="workspace">
+<aside><h2>Sample files</h2><div id="queue"></div><div class="guide"><h3>What to look for</h3><p>Check the year, who has the folder and what they need to do next. Switch desks to see what arrives.</p></div></aside>
+<section id="folder" aria-label="Active file" tabindex="-1"></section>
+</div>
+<p class="foot">This demo has no sign-in or private areas. Anyone with this page can open all three sample desks. There is no connection to an office.</p>
+</main>
+<div class="sr" role="status" id="announcement"></div>
+<dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+<h2 id="confirmTitle"></h2><p id="confirmBody"></p><p id="confirmNote"></p>
+<div class="actions"><button id="cancel" type="button">Go back</button><button id="accept" class="primary" type="button"></button></div>
+</dialog>
+<noscript>Open this file in a browser with JavaScript enabled to use the fictional exercise.</noscript>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const labels = ['Jordan','Alex','Riley'], roles = ['Front desk','Preparation','Review'];
+const samples = [
+ ['Birch Workshop','2026','Return','The blue folder contains the final sample receipt.', ['Check the receipt in the blue folder.','Match the receipt to the last page.']],
+ ['Clover Studio','2026','Return','The corrected statement is clipped to the cover.', ['Use the corrected statement.','Check the new date on the cover.']],
+ ['Birch Workshop','2025','Amendment','This prior-year file has a revised cover sheet.', ['Compare both cover sheets.','Check the prior-year label.']]
+];
+const model = () => samples.map(([name,year,type,detail,notes]) => ({
+ name,year,type,notes,stage:0,choice:0,round:0,history:[['Jordan','Opened at the front desk',detail]]
+}));
+let files=model(),index=0,desk=0,pending=null;
+const folder=$('folder'),modal=$('confirm');
+const announce=s=>{$('announcement').textContent=s};
+const owner=f=>[0,1,1,2,2][f.stage];
+const status=f=>['Ready to route','Waiting for prep','In preparation','Ready for review','Review complete'][f.stage];
+function ask(title,body,note,action,commit) {
+ if(modal.open)return;
+ $('confirmTitle').textContent=title;
+ $('confirmBody').textContent=body;
+ $('confirmNote').textContent=note;
+ $('accept').textContent=action;
+ pending=commit;
+ modal.showModal();
+ $('cancel').focus();
+}
+$('cancel').onclick=()=>{pending=null;modal.close()};
+modal.oncancel=()=>{pending=null};
+$('accept').onclick=()=>{
+ const perform=pending;
+ if(!perform||!modal.open)return;
+ pending=null;modal.close();
+ perform()
+};
+function move(f,next,title,note) {
+ if(f!==files[index]||desk!==owner(f)||f.stage===4)return;
+ f.history.unshift([labels[desk],title,note]);
+ f.stage=next;f.choice=0;
+ render('file');
+ announce(title+'. '+note)
+}
+function choose(role) {
+ desk=role;render('file');announce('Playing '+labels[desk]+'. '+status(files[index]))
+}
+function selectFile(k){
+ index=k;render('file');announce(files[k].name+' '+files[k].year)
+}
+function reset(){
+ ask('Start over?', 'This clears all three files and their handoff histories in this tab.','','Start over',()=>{
+  files=model();index=desk=0;render('top');announce('The sample files are back at the front desk.')
+ })
+}
+$('reset').onclick=reset;
+function render(focus) {
+ const f=files[index],to=owner(f),name=labels[to],onDesk=desk===to;
+ const label=f.name+' '+f.year+' '+f.type.toLowerCase();
+ $('desks').innerHTML=labels.map((n,i)=>'<button data-desk="'+i+'" aria-pressed="'+(desk===i)+'"><i aria-hidden="true">'+n[0]+'</i><strong>'+n+'</strong><small>'+roles[i]+'</small></button>').join('');
+ $('queue').innerHTML=files.map((x,i)=>'<button data-file="'+i+'" aria-current="'+(index===i)+'"><strong>'+x.name+'</strong><span>'+x.year+' '+x.type.toLowerCase()+'</span><small>'+labels[owner(x)]+' · '+status(x)+'</small></button>').join('');
+ const last=f.history[0],from=last[0];
+ let title='',body='',action='',alternate='',notes=[],run=null,back=null;
+ if(!onDesk){
+  title=f.stage===4?'Riley finished the review':name+' has the next step';
+  body='You’re at '+labels[desk]+'’s desk. Switch to '+name+' to see this file there.';
+  action='Continue as '+name;run=()=>choose(to)
+ }else if(f.stage===0||f.stage===2){
+  const start=f.stage===0,recipient=start?'Alex':'Riley';
+  title=start?'Pass the folder to Alex':'Pass your work to Riley';
+  body=start?'Choose the instruction Alex should see.':'Choose a note for the reviewer.';
+  notes=start?f.notes:(f.round?['I checked the marked page again.','I corrected the folder label.']:['The sample totals agree.','Please double-check the marked page.']);
+  action=start?'Hand off to Alex':'Send for review';
+  run=()=>ask('Pass to '+recipient+'?',label+' will move from '+labels[desk]+' to '+recipient+' in this tab.',notes[f.choice],action,()=>{
+   move(f,start?1:3,'Passed to '+recipient,notes[f.choice])
+  })
+ }else if(f.stage===1){
+  title=f.round?'Riley returned the file':'The folder has arrived';
+  body=from+' left this note. “'+last[2]+'”';
+  action=f.round?'Resume preparation':'Start preparation';
+  run=()=>move(f,2,f.round?'Resumed preparation':'Started preparation','Working from '+from+'’s note.')
+ }else if(f.stage===3){
+  title='Review Alex’s work';
+  body='Alex wrote “'+last[2]+'”';
+  action='Finish review';
+  run=()=>ask('Finish the sample review?',label+' will stay with Riley. No filing or client message will occur.','','Finish review',()=>move(f,4,'Finished the sample review','No filing or message was sent.'));
+  alternate='Return to Alex';
+  back=()=>ask('Return this file to Alex?',label+' will go back to preparation.','Please recheck the marked page.','Return to Alex',()=>{
+   f.round++;move(f,1,'Returned to Alex','Please recheck the marked page.')
+  })
+ }else{
+  title='Review complete';
+  body='Follow the handoffs below. Reloading clears this exercise.';
+  const next=files.findIndex(x=>x.stage!==4);
+  action=next===-1?'Start over':'Try '+files[next].name+' '+files[next].year;
+  run=next===-1?reset:()=>{desk=owner(files[next]);selectFile(next)}
+ }
+ $('hint').textContent=onDesk?'You’re playing '+labels[desk]+'. '+(f.stage===4?'Check the handoff history.':'Follow the folder through the office.'):'See what arrived by switching to '+name+'’s desk.';
+ folder.innerHTML='<div class="tag">'+f.year+' '+f.type.toLowerCase()+'</div><div class="paper">'+
+ '<div class="filehead"><div><h2 tabindex="-1" id="client">'+f.name+'</h2><p>'+status(f)+'</p></div><span class="badge">With '+name+'</span></div>'+
+ '<ol class="route" aria-label="Current step">'+roles.map((n,i)=>'<li '+(to===i?'aria-current="step" class="here"':i<to?'class="past"':'')+'>'+n+'</li>').join('')+'</ol>'+
+ '<div class="prompt"><h3 class="owner">'+title+'</h3><p>'+body+'</p>'+
+ (notes.length?'<div class="choices" role="group" aria-label="Routing note">'+notes.map((n,i)=>'<button aria-pressed="'+(i===f.choice)+'" data-note="'+i+'">'+n+'</button>').join('')+'</div>':'')+
+ '<div class="decide"><button class="primary" id="next">'+action+'</button>'+(alternate?'<button id="back">'+alternate+'</button>':'')+'</div></div>'+
+ '<section id="history"><h3>Handoff history</h3>'+f.history.map(([by,what,detail])=>'<div class="log"><i aria-hidden="true">'+by[0]+'</i><div><strong>'+by+' · '+what+'</strong><p>'+detail+'</p></div></div>').join('')+'</section></div>';
+ $('next').onclick=run;
+ if(back)$('back').onclick=back;
+ if(focus){
+  $('client').focus({preventScroll:true});
+  if(focus==='top')window.scrollTo(0,0);
+  else if(folder.getBoundingClientRect().top<0||$('next').getBoundingClientRect().bottom>innerHeight)
+   folder.scrollIntoView({block:'start'})
+ }
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('button');if(!target||modal.open)return;
+ const d=target.dataset;
+ if(d.desk!=null)choose(+d.desk);
+ if(d.file!=null)selectFile(+d.file);
+ if(d.note!=null){
+  const f=files[index];f.choice=+d.note;
+  for(const b of folder.querySelectorAll('[data-note]'))b.setAttribute('aria-pressed',b===target?'true':'false');
+ }
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){files=model();index=desk=0;pending=null;modal.close();render('top')}});
+render()
+})();
+</script>
+</body></html>
